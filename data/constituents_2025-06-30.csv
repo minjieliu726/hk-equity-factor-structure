@@ -1,0 +1,86 @@
+code,ticker,name_en,name_cn,sector_en,sector_cn
+0001,0001.HK,CK Hutchison,长江和记实业,Conglomerates,综合企业
+0002,0002.HK,CLP Holdings,中电控股,Utilities,公用事业
+0003,0003.HK,HK & China Gas,香港中华煤气,Utilities,公用事业
+0005,0005.HK,HSBC Holdings,汇丰控股,Financials,金融业
+0006,0006.HK,Power Assets,电能实业,Utilities,公用事业
+0011,0011.HK,Hang Seng Bank,恒生银行,Financials,金融业
+0012,0012.HK,Henderson Land,恒基地产,Properties & Construction,地产建筑业
+0016,0016.HK,Sun Hung Kai Properties,新鸿基地产,Properties & Construction,地产建筑业
+0027,0027.HK,Galaxy Entertainment,银河娱乐,Consumer Discretionary,非必需性消费
+0066,0066.HK,MTR Corp,港铁公司,Consumer Discretionary,非必需性消费
+0101,0101.HK,Hang Lung Properties,恒隆地产,Properties & Construction,地产建筑业
+0175,0175.HK,Geely Auto,吉利汽车,Consumer Discretionary,非必需性消费
+0241,0241.HK,Alibaba Health,阿里健康,Healthcare,医疗保健业
+0267,0267.HK,CITIC Ltd,中国中信,Conglomerates,综合企业
+0285,0285.HK,BYD Electronic,比亚迪电子,Information Technology,信息科技业
+0288,0288.HK,WH Group,万洲国际,Consumer Staples,必需性消费
+0291,0291.HK,China Resources Beer,华润啤酒,Consumer Staples,必需性消费
+0300,0300.HK,Midea Group,美的集团,Consumer Discretionary,非必需性消费
+0316,0316.HK,OOIL,东方海外国际,Industrials,工业
+0322,0322.HK,Tingyi,康师傅控股,Consumer Staples,必需性消费
+0386,0386.HK,Sinopec,中国石油化工,Energy,能源业
+0388,0388.HK,HKEX,香港交易所,Financials,金融业
+0669,0669.HK,Techtronic Industries,创科实业,Consumer Discretionary,非必需性消费
+0688,0688.HK,China Overseas Land,中国海外发展,Properties & Construction,地产建筑业
+0700,0700.HK,Tencent,腾讯控股,Information Technology,信息科技业
+0762,0762.HK,China Unicom,中国联通,Telecommunications,电讯业
+0823,0823.HK,Link REIT,领展房产基金,Properties & Construction,地产建筑业
+0836,0836.HK,China Resources Power,华润电力,Utilities,公用事业
+0857,0857.HK,PetroChina,中国石油,Energy,能源业
+0868,0868.HK,Xinyi Glass,信义玻璃,Industrials,工业
+0881,0881.HK,Zhongsheng Group,中升集团,Consumer Discretionary,非必需性消费
+0883,0883.HK,CNOOC,中国海洋石油,Energy,能源业
+0939,0939.HK,China Construction Bank,建设银行,Financials,金融业
+0941,0941.HK,China Mobile,中国移动,Telecommunications,电讯业
+0960,0960.HK,Longfor Group,龙湖集团,Properties & Construction,地产建筑业
+0968,0968.HK,Xinyi Solar,信义光能,Industrials,工业
+0981,0981.HK,SMIC,中芯国际,Information Technology,信息科技业
+0992,0992.HK,Lenovo,联想集团,Information Technology,信息科技业
+1024,1024.HK,Kuaishou,快手科技,Consumer Discretionary,非必需性消费
+1038,1038.HK,CK Infrastructure,长江基建集团,Utilities,公用事业
+1044,1044.HK,Hengan Intl,恒安国际,Consumer Staples,必需性消费
+1088,1088.HK,China Shenhua,中国神华,Energy,能源业
+1093,1093.HK,CSPC Pharma,石药集团,Healthcare,医疗保健业
+1099,1099.HK,Sinopharm,国药控股,Healthcare,医疗保健业
+1109,1109.HK,China Resources Land,华润置地,Properties & Construction,地产建筑业
+1113,1113.HK,CK Asset,长江实业集团,Properties & Construction,地产建筑业
+1177,1177.HK,Sino Biopharm,中国生物制药,Healthcare,医疗保健业
+1209,1209.HK,CR Mixc Lifestyle,华润万象生活,Properties & Construction,地产建筑业
+1211,1211.HK,BYD Co,比亚迪股份,Consumer Discretionary,非必需性消费
+1299,1299.HK,AIA Group,友邦保险,Financials,金融业
+1378,1378.HK,China Hongqiao,中国宏桥,Materials,原材料业
+1398,1398.HK,ICBC,工商银行,Financials,金融业
+1810,1810.HK,Xiaomi,小米集团,Information Technology,信息科技业
+1876,1876.HK,Budweiser APAC,百威亚太,Consumer Staples,必需性消费
+1928,1928.HK,Sands China,金沙中国,Consumer Discretionary,非必需性消费
+1929,1929.HK,Chow Tai Fook,周大福珠宝,Consumer Discretionary,非必需性消费
+1997,1997.HK,Wharf REIC,九龙仓置业,Properties & Construction,地产建筑业
+2015,2015.HK,Li Auto,理想汽车,Consumer Discretionary,非必需性消费
+2020,2020.HK,ANTA Sports,安踏体育,Consumer Discretionary,非必需性消费
+2057,2057.HK,ZTO Express,中通快递,Industrials,工业
+2269,2269.HK,WuXi Biologics,药明生物,Healthcare,医疗保健业
+2313,2313.HK,Shenzhou Intl,申洲国际,Consumer Discretionary,非必需性消费
+2318,2318.HK,Ping An Insurance,中国平安,Financials,金融业
+2319,2319.HK,China Mengniu,中国蒙牛,Consumer Staples,必需性消费
+2331,2331.HK,Li Ning,李宁,Consumer Discretionary,非必需性消费
+2359,2359.HK,WuXi AppTec,药明康德,Healthcare,医疗保健业
+2382,2382.HK,Sunny Optical,舜宇光学科技,Industrials,工业
+2388,2388.HK,BOC Hong Kong,中银香港,Financials,金融业
+2628,2628.HK,China Life,中国人寿,Financials,金融业
+2688,2688.HK,ENN Energy,新奥能源,Utilities,公用事业
+2899,2899.HK,Zijin Mining,紫金矿业,Materials,原材料业
+3690,3690.HK,Meituan,美团,Consumer Discretionary,非必需性消费
+3692,3692.HK,Hansoh Pharma,翰森制药,Healthcare,医疗保健业
+3968,3968.HK,China Merchants Bank,招商银行,Financials,金融业
+3988,3988.HK,Bank of China,中国银行,Financials,金融业
+6618,6618.HK,JD Health,京东健康,Healthcare,医疗保健业
+6690,6690.HK,Haier Smart Home,海尔智家,Consumer Discretionary,非必需性消费
+6862,6862.HK,Haidilao,海底捞,Consumer Discretionary,非必需性消费
+9618,9618.HK,JD.com,京东集团,Consumer Discretionary,非必需性消费
+9633,9633.HK,Nongfu Spring,农夫山泉,Consumer Staples,必需性消费
+9888,9888.HK,Baidu,百度集团,Consumer Discretionary,非必需性消费
+9901,9901.HK,New Oriental,新东方,Consumer Discretionary,非必需性消费
+9961,9961.HK,Trip.com,携程集团,Consumer Discretionary,非必需性消费
+9988,9988.HK,Alibaba,阿里巴巴,Consumer Discretionary,非必需性消费
+9999,9999.HK,NetEase,网易,Information Technology,信息科技业

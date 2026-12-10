@@ -1,0 +1,11 @@
+[project]
+name = "hkfactor"
+version = "1.0.0"
+description = "Factor structure of Hong Kong large-cap equities: data cleaning, PCA and robustness checks"
+authors = [{ name = "LIU Minjie" }]
+license = { text = "MIT" }
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

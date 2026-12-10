@@ -1,0 +1,85 @@
+ticker,name,sector,PC1,PC2,PC3,PC4
+0001.HK,CK Hutchison,Conglomerates,0.1027,0.1743,0.082,0.091
+0002.HK,CLP Holdings,Utilities,0.0651,0.2069,0.1645,0.1547
+0003.HK,HK & China Gas,Utilities,0.0932,0.1705,0.1396,0.0751
+0005.HK,HSBC Holdings,Financials,0.089,0.1071,-0.0399,0.1578
+0006.HK,Power Assets,Utilities,0.0524,0.2256,0.1794,0.27
+0011.HK,Hang Seng Bank,Financials,0.0904,0.1604,0.0446,-0.0297
+0012.HK,Henderson Land,Properties & Construction,0.1062,0.1733,0.1531,-0.0451
+0016.HK,Sun Hung Kai Properties,Properties & Construction,0.1031,0.1624,0.1678,-0.0211
+0027.HK,Galaxy Entertainment,Consumer Discretionary,0.1171,-0.0538,0.0661,0.0109
+0066.HK,MTR Corp,Consumer Discretionary,0.1042,0.1622,0.1683,0.0255
+0101.HK,Hang Lung Properties,Properties & Construction,0.1187,0.0853,0.0778,-0.1396
+0175.HK,Geely Auto,Consumer Discretionary,0.1218,-0.0855,0.0164,0.0695
+0241.HK,Alibaba Health,Healthcare,0.1231,-0.1552,0.0106,-0.0045
+0267.HK,CITIC Ltd,Conglomerates,0.1244,0.1447,-0.0607,-0.0585
+0285.HK,BYD Electronic,Information Technology,0.1068,-0.0922,0.0074,0.1562
+0288.HK,WH Group,Consumer Staples,0.0946,0.055,0.0187,0.0294
+0291.HK,China Resources Beer,Consumer Staples,0.1254,-0.0838,0.081,-0.1235
+0316.HK,OOIL,Industrials,0.0743,0.0299,-0.1198,0.0536
+0322.HK,Tingyi,Consumer Staples,0.0739,0.0626,0.0578,-0.0932
+0386.HK,Sinopec,Energy,0.1051,0.1443,-0.2558,0.0138
+0388.HK,HKEX,Financials,0.1477,-0.0366,0.0175,-0.0282
+0669.HK,Techtronic Industries,Consumer Discretionary,0.0852,-0.0039,0.094,0.178
+0688.HK,China Overseas Land,Properties & Construction,0.1212,0.0382,-0.0144,-0.3063
+0700.HK,Tencent,Information Technology,0.1338,-0.134,-0.0255,0.0804
+0762.HK,China Unicom,Telecommunications,0.0801,0.0576,-0.1969,0.0884
+0823.HK,Link REIT,Properties & Construction,0.0922,0.1386,0.1748,0.1203
+0836.HK,China Resources Power,Utilities,0.0677,0.0085,-0.131,0.047
+0857.HK,PetroChina,Energy,0.0865,0.1297,-0.3311,0.0544
+0868.HK,Xinyi Glass,Industrials,0.1199,0.0017,0.029,-0.0771
+0881.HK,Zhongsheng Group,Consumer Discretionary,0.1123,-0.0644,0.0423,-0.0443
+0883.HK,CNOOC,Energy,0.0881,0.1081,-0.3292,0.0809
+0939.HK,China Construction Bank,Financials,0.1177,0.1908,-0.1245,-0.0567
+0941.HK,China Mobile,Telecommunications,0.0983,0.1063,-0.1971,0.0952
+0960.HK,Longfor Group,Properties & Construction,0.1235,0.0009,0.0259,-0.2964
+0968.HK,Xinyi Solar,Industrials,0.0995,-0.0416,0.048,0.0447
+0981.HK,SMIC,Information Technology,0.0957,-0.0518,-0.0093,0.0731
+0992.HK,Lenovo,Information Technology,0.0922,-0.007,-0.0123,0.1341
+1024.HK,Kuaishou,Consumer Discretionary,0.1213,-0.1403,-0.0274,0.0777
+1038.HK,CK Infrastructure,Utilities,0.049,0.2077,0.1836,0.2729
+1044.HK,Hengan Intl,Consumer Staples,0.0996,0.0674,0.069,-0.1469
+1088.HK,China Shenhua,Energy,0.0837,0.1016,-0.2802,0.0041
+1093.HK,CSPC Pharma,Healthcare,0.0959,-0.0583,0.0502,0.0168
+1099.HK,Sinopharm,Healthcare,0.0875,0.0094,-0.0397,-0.0718
+1109.HK,China Resources Land,Properties & Construction,0.1245,0.0256,-0.0075,-0.3048
+1113.HK,CK Asset,Properties & Construction,0.1053,0.1587,0.1162,-0.0019
+1177.HK,Sino Biopharm,Healthcare,0.109,-0.0555,0.0841,0.0261
+1209.HK,CR Mixc Lifestyle,Properties & Construction,0.1245,-0.0446,0.0272,-0.1979
+1211.HK,BYD Co,Consumer Discretionary,0.1176,-0.1133,0.0098,0.1405
+1299.HK,AIA Group,Financials,0.1259,0.0384,0.0557,0.0337
+1378.HK,China Hongqiao,Materials,0.1022,0.0307,-0.152,0.034
+1398.HK,ICBC,Financials,0.1145,0.1939,-0.1339,-0.0496
+1810.HK,Xiaomi,Information Technology,0.1228,-0.0924,-0.0385,0.1104
+1876.HK,Budweiser APAC,Consumer Staples,0.1082,-0.0152,0.1319,-0.1001
+1928.HK,Sands China,Consumer Discretionary,0.1092,-0.0818,0.0632,0.0379
+1929.HK,Chow Tai Fook,Consumer Discretionary,0.1054,-0.0424,0.0588,-0.0193
+1997.HK,Wharf REIC,Properties & Construction,0.1076,0.1068,0.1568,-0.0351
+2015.HK,Li Auto,Consumer Discretionary,0.1113,-0.1166,-0.0114,0.1066
+2020.HK,ANTA Sports,Consumer Discretionary,0.1275,-0.0932,0.0495,-0.0481
+2057.HK,ZTO Express,Industrials,0.1114,-0.0843,-0.0399,0.0109
+2269.HK,WuXi Biologics,Healthcare,0.107,-0.1296,0.0328,0.0648
+2313.HK,Shenzhou Intl,Consumer Discretionary,0.1109,-0.0285,0.0758,0.0619
+2318.HK,Ping An Insurance,Financials,0.1455,0.0204,-0.0621,-0.1071
+2319.HK,China Mengniu,Consumer Staples,0.1245,-0.0098,0.0945,-0.1503
+2331.HK,Li Ning,Consumer Discretionary,0.1201,-0.0899,0.0811,-0.078
+2359.HK,WuXi AppTec,Healthcare,0.0986,-0.1235,0.0615,0.0802
+2382.HK,Sunny Optical,Industrials,0.1111,-0.1066,0.0415,0.1261
+2388.HK,BOC Hong Kong,Financials,0.0933,0.1525,-0.0206,0.0031
+2628.HK,China Life,Financials,0.138,0.0427,-0.0699,-0.1144
+2688.HK,ENN Energy,Utilities,0.102,0.0501,0.013,-0.0193
+2899.HK,Zijin Mining,Materials,0.1044,0.0199,-0.1567,0.0869
+3690.HK,Meituan,Consumer Discretionary,0.1276,-0.1546,0.003,0.0237
+3692.HK,Hansoh Pharma,Healthcare,0.0911,-0.0948,0.0505,0.0492
+3968.HK,China Merchants Bank,Financials,0.1328,0.0498,-0.0863,-0.1188
+3988.HK,Bank of China,Financials,0.1195,0.1754,-0.1214,-0.0401
+6618.HK,JD Health,Healthcare,0.1256,-0.1334,0.0254,0.0224
+6690.HK,Haier Smart Home,Consumer Discretionary,0.1188,-0.0522,-0.0234,-0.0733
+6862.HK,Haidilao,Consumer Discretionary,0.1201,-0.1209,0.0103,-0.084
+9618.HK,JD.com,Consumer Discretionary,0.1355,-0.1426,-0.0271,0.031
+9633.HK,Nongfu Spring,Consumer Staples,0.1048,-0.042,0.0696,-0.0883
+9888.HK,Baidu,Consumer Discretionary,0.1255,-0.1118,-0.0498,0.0679
+9901.HK,New Oriental,Consumer Discretionary,0.0863,-0.1183,-0.0732,0.1057
+9961.HK,Trip.com,Consumer Discretionary,0.121,-0.0956,-0.0658,0.0487
+9988.HK,Alibaba,Consumer Discretionary,0.129,-0.1311,-0.0377,0.1069
+9999.HK,NetEase,Information Technology,0.1128,-0.1094,-0.048,0.1213

@@ -1,0 +1,141 @@
+{
+  "data": {
+    "constituents": 85,
+    "trading_days_after_cleaning": 2904,
+    "first_day": "2015-01-02",
+    "last_day": "2026-10-22",
+    "exchange_closures_removed": [
+      "2016-08-02",
+      "2016-10-21",
+      "2017-08-23"
+    ],
+    "vendor_zero_volume_days_flagged": [
+      "2020-12-24",
+      "2020-12-31",
+      "2021-02-11",
+      "2022-01-31",
+      "2024-01-15",
+      "2024-02-09",
+      "2024-12-24",
+      "2024-12-31",
+      "2025-01-28",
+      "2025-12-24",
+      "2025-12-31",
+      "2026-02-16"
+    ],
+    "pre_listing_rows_removed": 66,
+    "suspension_days_flagged": 400,
+    "hang_seng_bank_dividends_recovered": 44,
+    "hsbc_validation": {
+      "ticker": "0005.HK",
+      "dividends_recovered": 39,
+      "dividends_in_yahoo": 39,
+      "ex_dates_matched": 39,
+      "daily_return_correlation": 0.99993,
+      "days_compared": 2903
+    }
+  },
+  "base_window": {
+    "start": "2021-09-01",
+    "end": "2025-12-31",
+    "trading_days": 1064,
+    "stocks": 84,
+    "excluded": [
+      "0300.HK"
+    ],
+    "covariance_parameters_sample": 3570,
+    "covariance_parameters_five_factor": 509
+  },
+  "pca": {
+    "eigenvalue_pc1": 33.199,
+    "share_pc1_to_pc5": [
+      0.3952,
+      0.0614,
+      0.0351,
+      0.0261,
+      0.0209
+    ],
+    "noise_bound": 1.6409,
+    "eigenvalues_above_noise_bound": 5,
+    "components_for_50_80_90pct": [
+      4,
+      31,
+      49
+    ],
+    "pc1_loading_min": 0.049,
+    "pc1_loading_max": 0.148,
+    "corr_pc1_score_with_hsi": 0.9683,
+    "average_r2_on_hsi": 0.3717,
+    "pc1_portfolio_annual_return": 0.0663,
+    "pc1_portfolio_annual_vol": 0.2317,
+    "hsi_annual_return": 0.0341,
+    "hsi_annual_vol": 0.2562,
+    "split_half_congruence_base": [
+      0.99,
+      0.85,
+      0.8,
+      0.53
+    ],
+    "split_half_congruence_2016_2025": [
+      0.98,
+      0.89,
+      0.87,
+      0.23
+    ]
+  },
+  "correlations": {
+    "mean_all": 0.376,
+    "mean_within_sector": 0.49,
+    "mean_across_sectors": 0.361,
+    "min": 0.054,
+    "max": 0.91,
+    "within_by_sector": {
+      "Conglomerates": 0.525,
+      "Utilities": 0.347,
+      "Financials": 0.56,
+      "Properties & Construction": 0.53,
+      "Consumer Discretionary": 0.477,
+      "Healthcare": 0.494,
+      "Information Technology": 0.481,
+      "Consumer Staples": 0.437,
+      "Industrials": 0.381,
+      "Energy": 0.651,
+      "Telecommunications": 0.637,
+      "Materials": 0.653
+    }
+  },
+  "robustness": {
+    "Base: correlation matrix, daily, Sep 2021-Dec 2025": {
+      "observations": 1064,
+      "stocks": 84,
+      "pc1_share": 0.3952,
+      "components_for_90pct": 49,
+      "eigenvalues_above_noise_bound": 5,
+      "corr_pc1_with_hsi": 0.9683
+    },
+    "Covariance matrix, daily, Sep 2021-Dec 2025": {
+      "observations": 1064,
+      "stocks": 84,
+      "pc1_share": 0.4369,
+      "components_for_90pct": 41,
+      "eigenvalues_above_noise_bound": null,
+      "corr_pc1_with_hsi": 0.9635
+    },
+    "Correlation matrix, weekly, Sep 2021-Dec 2025": {
+      "observations": 227,
+      "stocks": 84,
+      "pc1_share": 0.371,
+      "components_for_90pct": 40,
+      "eigenvalues_above_noise_bound": 4,
+      "corr_pc1_with_hsi": 0.9674
+    },
+    "Correlation matrix, daily, Jan 2016-Dec 2025": {
+      "observations": 2459,
+      "stocks": 63,
+      "pc1_share": 0.3601,
+      "components_for_90pct": 41,
+      "eigenvalues_above_noise_bound": 5,
+      "corr_pc1_with_hsi": 0.9251
+    }
+  }
+}

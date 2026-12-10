@@ -1,0 +1,5 @@
+specification,observations,stocks,pc1_share,components_for_90pct,eigenvalues_above_noise_bound,corr_pc1_with_hsi
+"Base: correlation matrix, daily, Sep 2021-Dec 2025",1064.0,84.0,0.3952299547811805,49.0,5.0,0.9683367320473757
+"Covariance matrix, daily, Sep 2021-Dec 2025",1064.0,84.0,0.4368564469845971,41.0,,0.9635166436489709
+"Correlation matrix, weekly, Sep 2021-Dec 2025",227.0,84.0,0.37095066099429885,40.0,4.0,0.9673867221765187
+"Correlation matrix, daily, Jan 2016-Dec 2025",2459.0,63.0,0.360137855547953,41.0,5.0,0.9251027405043155

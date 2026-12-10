@@ -1,0 +1,86 @@
+ticker,source,first_trading_day,last_trading_day,return_days,pre_listing_rows_removed,suspension_days_flagged,largest_abs_daily_return,largest_move_date,name_en,sector_en
+0001.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,8,0.2186,2025-03-05,CK Hutchison,Conglomerates
+0002.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.0785,2023-06-20,CLP Holdings,Utilities
+0003.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.1411,2022-03-22,HK & China Gas,Utilities
+0005.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.1475,2025-04-07,HSBC Holdings,Financials
+0006.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,1,0.1056,2017-07-21,Power Assets,Utilities
+0011.HK,Eastmoney,2015-01-05,2026-01-14,2714,0,0,0.2588,2025-10-09,Hang Seng Bank,Financials
+0012.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,1,0.1319,2021-09-20,Henderson Land,Properties & Construction
+0016.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.1034,2021-09-20,Sun Hung Kai Properties,Properties & Construction
+0027.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.2002,2021-09-15,Galaxy Entertainment,Consumer Discretionary
+0066.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,3,0.0769,2020-05-22,MTR Corp,Consumer Discretionary
+0101.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,2,0.1357,2024-10-02,Hang Lung Properties,Properties & Construction
+0175.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.2097,2025-04-07,Geely Auto,Consumer Discretionary
+0241.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,14,0.8083,2015-04-15,Alibaba Health,Healthcare
+0267.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.1288,2024-10-07,CITIC Ltd,Conglomerates
+0285.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.2237,2025-04-07,BYD Electronic,Information Technology
+0288.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,4,0.1364,2018-11-02,WH Group,Consumer Staples
+0291.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,11,0.5592,2015-04-21,China Resources Beer,Consumer Staples
+0300.HK,Yahoo Finance,2024-10-03,2026-10-22,505,60,1,0.1261,2025-04-07,Midea Group,Consumer Discretionary
+0316.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,88,0.215,2021-01-06,OOIL,Industrials
+0322.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.1774,2018-11-27,Tingyi,Consumer Staples
+0386.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.0991,2020-11-10,Sinopec,Energy
+0388.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.1928,2015-04-13,HKEX,Financials
+0669.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.1897,2023-02-23,Techtronic Industries,Consumer Discretionary
+0688.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.1581,2024-10-08,China Overseas Land,Properties & Construction
+0700.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.2315,2022-03-16,Tencent,Information Technology
+0762.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,5,0.256,2020-08-13,China Unicom,Telecommunications
+0823.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,3,0.1282,2023-02-13,Link REIT,Properties & Construction
+0836.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,1,0.171,2022-12-28,China Resources Power,Utilities
+0857.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.1556,2025-04-07,PetroChina,Energy
+0868.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.1942,2021-07-27,Xinyi Glass,Industrials
+0881.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,1,0.2581,2024-11-08,Zhongsheng Group,Consumer Discretionary
+0883.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.1723,2020-03-09,CNOOC,Energy
+0939.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.0912,2025-04-07,China Construction Bank,Financials
+0941.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,1,0.1358,2020-03-20,China Mobile,Telecommunications
+0960.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.2908,2022-11-11,Longfor Group,Properties & Construction
+0968.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,1,0.2428,2024-02-29,Xinyi Solar,Industrials
+0981.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,1,0.2931,2024-10-04,SMIC,Information Technology
+0992.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.2289,2025-04-07,Lenovo,Information Technology
+1024.HK,Yahoo Finance,2021-02-08,2026-10-22,1401,0,3,0.3464,2022-03-16,Kuaishou,Consumer Discretionary
+1038.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,4,0.126,2020-03-19,CK Infrastructure,Utilities
+1044.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,2,0.0825,2018-04-03,Hengan Intl,Consumer Staples
+1088.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,2,0.1628,2017-03-20,China Shenhua,Energy
+1093.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,3,0.1448,2018-12-06,CSPC Pharma,Healthcare
+1099.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,1,0.169,2018-04-11,Sinopharm,Healthcare
+1109.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,2,0.2151,2024-09-26,China Resources Land,Properties & Construction
+1113.HK,Yahoo Finance,2015-06-04,2026-10-22,2802,0,2,0.1352,2020-03-20,CK Asset,Properties & Construction
+1177.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,1,0.2006,2016-01-08,Sino Biopharm,Healthcare
+1209.HK,Yahoo Finance,2020-12-10,2026-10-22,1441,0,3,0.256,2022-03-16,CR Mixc Lifestyle,Properties & Construction
+1211.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,10,0.178,2022-03-16,BYD Co,Consumer Discretionary
+1299.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,1,0.1148,2025-04-07,AIA Group,Financials
+1378.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,155,0.3191,2017-10-30,China Hongqiao,Materials
+1398.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,3,0.0793,2017-10-03,ICBC,Financials
+1810.HK,Yahoo Finance,2018-07-10,2026-10-22,2040,0,0,0.2059,2025-04-07,Xiaomi,Information Technology
+1876.HK,Yahoo Finance,2019-10-02,2026-10-22,1736,0,0,0.1187,2020-11-10,Budweiser APAC,Consumer Staples
+1928.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.3251,2021-09-15,Sands China,Consumer Discretionary
+1929.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.185,2025-04-07,Chow Tai Fook,Consumer Discretionary
+1997.HK,Yahoo Finance,2017-11-24,2026-10-22,2190,6,3,0.1393,2020-11-10,Wharf REIC,Properties & Construction
+2015.HK,Yahoo Finance,2021-08-13,2026-10-22,1275,0,3,0.3459,2022-03-16,Li Auto,Consumer Discretionary
+2020.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,1,0.1416,2022-03-16,ANTA Sports,Consumer Discretionary
+2057.HK,Yahoo Finance,2020-09-30,2026-10-22,1488,0,0,0.2003,2022-03-16,ZTO Express,Industrials
+2269.HK,Yahoo Finance,2017-06-14,2026-10-22,2304,0,4,0.2644,2025-04-07,WuXi Biologics,Healthcare
+2313.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,1,0.1703,2022-11-11,Shenzhou Intl,Consumer Discretionary
+2318.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.1583,2024-10-08,Ping An Insurance,Financials
+2319.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.1937,2024-10-08,China Mengniu,Consumer Staples
+2331.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.207,2023-10-26,Li Ning,Consumer Discretionary
+2359.HK,Yahoo Finance,2018-12-14,2026-10-22,1930,0,0,0.2386,2024-09-27,WuXi AppTec,Healthcare
+2382.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.2411,2018-08-14,Sunny Optical,Industrials
+2388.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.0955,2024-04-02,BOC Hong Kong,Financials
+2628.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.2088,2024-10-08,China Life,Financials
+2688.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,7,0.162,2023-08-25,ENN Energy,Utilities
+2899.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,24,0.1781,2021-02-16,Zijin Mining,Materials
+3690.HK,Yahoo Finance,2018-09-21,2026-10-22,1987,0,0,0.3208,2022-03-16,Meituan,Consumer Discretionary
+3692.HK,Yahoo Finance,2019-06-17,2026-10-22,1811,0,0,0.1601,2026-08-27,Hansoh Pharma,Healthcare
+3968.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,3,0.2475,2015-04-13,China Merchants Bank,Financials
+3988.HK,Yahoo Finance,2015-01-05,2026-10-22,2903,0,0,0.1061,2025-04-07,Bank of China,Financials
+6618.HK,Yahoo Finance,2020-12-09,2026-10-22,1442,0,3,0.3297,2022-03-16,JD Health,Healthcare
+6690.HK,Yahoo Finance,2020-12-24,2026-10-22,1431,0,3,0.1345,2025-04-07,Haier Smart Home,Consumer Discretionary
+6862.HK,Yahoo Finance,2018-09-27,2026-10-22,1984,0,0,0.2123,2022-03-16,Haidilao,Consumer Discretionary
+9618.HK,Yahoo Finance,2020-06-19,2026-10-22,1559,0,0,0.3564,2022-03-16,JD.com,Consumer Discretionary
+9633.HK,Yahoo Finance,2020-09-09,2026-10-22,1503,0,0,0.1289,2024-09-26,Nongfu Spring,Consumer Staples
+9888.HK,Yahoo Finance,2021-03-24,2026-10-22,1371,0,3,0.2413,2022-03-15,Baidu,Consumer Discretionary
+9901.HK,Yahoo Finance,2020-11-10,2026-10-22,1463,0,4,0.4702,2021-07-26,New Oriental,Consumer Discretionary
+9961.HK,Yahoo Finance,2021-04-20,2026-10-22,1355,0,3,0.355,2022-03-16,Trip.com,Consumer Discretionary
+9988.HK,Yahoo Finance,2019-11-27,2026-10-22,1697,0,0,0.273,2022-03-16,Alibaba,Consumer Discretionary
+9999.HK,Yahoo Finance,2020-06-12,2026-10-22,1564,0,0,0.246,2023-12-22,NetEase,Information Technology
