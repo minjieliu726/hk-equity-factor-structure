@@ -16,6 +16,7 @@ import pandas as pd  # noqa: E402
 
 from hkfactor import config as C  # noqa: E402
 from hkfactor import data, factors as F, figures  # noqa: E402
+from hkfactor import portfolio as PF, rolling as RL  # noqa: E402
 
 
 def r(x, n=4):
@@ -62,6 +63,41 @@ def main():
     robustness = pd.DataFrame(specs).T
     robustness.index.name = "specification"
 
+    # ------------------------------------------------------------------ time variation (rolling windows)
+    bench_long = p.benchmark.reindex(X_long.index)
+    roll = RL.rolling_pca(X_long, bench_long, window=252, step=21)
+    roll_short = RL.rolling_pca(X_long, bench_long, window=126, step=21)
+    roll_all = RL.rolling_pca_all_stocks(p.returns, window=252, step=21)
+    yearly = roll["pc1_share"].groupby(roll.index.year).mean()
+
+    # ------------------------------------------------------------------ out-of-sample minimum-variance test
+    gmv_rows, oos = [], {}
+    for window, constraints in ((252, (False, True)), (126, (False,))):
+        for long_only in constraints:
+            for name, est in {**PF.ESTIMATORS, "Equal weight": None}.items():
+                ret, w = PF.backtest(X_long, est, window=window, step=21, long_only=long_only)
+                oos[(window, long_only, name)] = ret
+                gmv_rows.append({"window_days": window, "weights": "long-only" if long_only else "unconstrained",
+                                 "method": name, **PF.summarize(ret, w)})
+    gmv = pd.DataFrame(gmv_rows)
+    diff_rows = []
+    for window in (252, 126):
+        base_ret = oos[(window, False, "Sample covariance")]
+        for name in list(PF.ESTIMATORS)[1:] + ["Equal weight"]:
+            d, lo, hi = PF.block_bootstrap_vol_difference(oos[(window, False, name)], base_ret)
+            diff_rows.append({"window_days": window, "method": name, "vol_minus_sample": d, "ci_low": lo, "ci_high": hi})
+    vol_diff = pd.DataFrame(diff_rows)
+    oos_days = oos[(252, False, "Sample covariance")].index
+    tracker_vol = float(p.benchmark.reindex(oos_days).std(ddof=1) * (C.TRADING_DAYS ** 0.5))
+
+    def g(window, weights, method, col):
+        row = gmv[(gmv.window_days == window) & (gmv.weights == weights) & (gmv.method == method)].iloc[0]
+        return r(row[col])
+
+    def dv(window, method):
+        row = vol_diff[(vol_diff.window_days == window) & (vol_diff.method == method)].iloc[0]
+        return [r(row["vol_minus_sample"]), r(row["ci_low"]), r(row["ci_high"])]
+
     metrics = {
         "data": {
             "constituents": int(len(p.constituents)),
@@ -100,6 +136,37 @@ def main():
                          for k, v in corr.items()},
         "robustness": {k: {kk: (r(vv) if isinstance(vv, float) else vv) for kk, vv in v.items()}
                        for k, v in specs.items()},
+        "time_variation": {
+            "universe": "63 stocks with complete data, 2016-2025", "window_days": 252, "step_days": 21,
+            "windows": int(len(roll)), "first_window_end": str(roll.index[0].date()), "last_window_end": str(roll.index[-1].date()),
+            "pc1_share_mean": r(roll["pc1_share"].mean()),
+            "pc1_share_max": [str(roll["pc1_share"].idxmax().date()), r(roll["pc1_share"].max())],
+            "pc1_share_min": [str(roll["pc1_share"].idxmin().date()), r(roll["pc1_share"].min())],
+            "pc1_share_min_2021": [str(roll.loc["2021", "pc1_share"].idxmin().date()), r(roll.loc["2021", "pc1_share"].min())],
+            "pc1_share_window_to_end_2022": [str(roll.loc["2022", "pc1_share"].index[-1].date()), r(roll.loc["2022", "pc1_share"].iloc[-1])],
+            "pc1_share_yearly_mean": {int(k): r(v) for k, v in yearly.items()},
+            "corr_pc1_share_with_hsi_vol": r(roll["pc1_share"].corr(roll["benchmark_vol"])),
+            "eigenvalues_above_bound_counts": {int(k): int(v) for k, v in roll["eigenvalues_above_noise_bound"].value_counts().sort_index().items()},
+            "noise_bound_252d": r(roll["noise_bound"].iloc[0]),
+            "six_month_windows": {"windows": int(len(roll_short)),
+                                  "pc1_share_max": [str(roll_short["pc1_share"].idxmax().date()), r(roll_short["pc1_share"].max())],
+                                  "corr_pc1_share_with_hsi_vol": r(roll_short["pc1_share"].corr(roll_short["benchmark_vol"]))},
+            "all_stocks_windows": {"stocks_min": int(roll_all["stocks"].min()), "stocks_max": int(roll_all["stocks"].max()),
+                                   "corr_with_fixed_universe": r(roll_all["pc1_share"].corr(roll["pc1_share"].reindex(roll_all.index)))},
+        },
+        "out_of_sample": {
+            "universe": "63 stocks with complete data, 2016-2025", "rebalance_every_days": 21,
+            "first_rebalance": str(oos_days[0].date()), "last_day": str(oos_days[-1].date()),
+            "days": int(len(oos_days)), "rebalances": int(gmv.loc[gmv.window_days == 252, "rebalances"].iloc[0]),
+            "annual_vol": {f"{w}d_{wt}": {m: g(w, wt, m, "annual_vol") for m in list(PF.ESTIMATORS) + ["Equal weight"]}
+                           for w, wt in ((252, "unconstrained"), (252, "long-only"), (126, "unconstrained"))},
+            "turnover": {f"{w}d_{wt}": {m: g(w, wt, m, "turnover") for m in PF.ESTIMATORS}
+                         for w, wt in ((252, "unconstrained"), (252, "long-only"), (126, "unconstrained"))},
+            "gross_exposure_252d_unconstrained": {m: g(252, "unconstrained", m, "gross_exposure") for m in PF.ESTIMATORS},
+            "vol_minus_sample_with_95ci": {f"{w}d": {m: dv(w, m) for m in list(PF.ESTIMATORS)[1:] + ["Equal weight"]}
+                                           for w in (252, 126)},
+            "tracker_fund_vol_same_days": r(tracker_vol),
+        },
     }
 
     C.TABLES.mkdir(parents=True, exist_ok=True)
@@ -122,6 +189,15 @@ def main():
     figures.eigenvalue_plot(res.eigenvalues, res.cumulative, bound)
     figures.pc1_vs_hsi(pc1_port, hsi)
     figures.sector_loadings_plot(avg[["PC2", "PC3", "PC4"]])
+    roll.round(6).to_csv(C.TABLES / "rolling_pca_1y.csv", index_label="window_end")
+    roll_short.round(6).to_csv(C.TABLES / "rolling_pca_6m.csv", index_label="window_end")
+    roll_all.round(6).to_csv(C.TABLES / "rolling_pca_1y_all_stocks.csv", index_label="window_end")
+    gmv.round(6).to_csv(C.TABLES / "min_variance_out_of_sample.csv", index=False)
+    vol_diff.round(6).to_csv(C.TABLES / "min_variance_vol_differences.csv", index=False)
+    figures.rolling_pca_plot(roll, roll_short)
+    figures.min_variance_plot(gmv)
+    figures.rolling_pca_plot(roll, roll_short, note=True)
+    figures.min_variance_plot(gmv, note=True)
 
     pc = metrics["pca"]
     print(f"Calendar: {len(p.calendar)} trading days; closures removed: {len(p.closures)}; "

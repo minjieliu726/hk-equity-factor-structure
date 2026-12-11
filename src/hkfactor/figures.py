@@ -35,10 +35,38 @@ plt.rcParams.update({
 })
 
 
+NOTE_WIDTH = 487.3 / 72  # text width of the research note in inches (A4 with 54 pt side margins)
+
+
 def _save(fig, name):
     C.FIGURES.mkdir(parents=True, exist_ok=True)
     path = C.FIGURES / f"{name}.png"
     fig.savefig(path, dpi=200)
+    plt.close(fig)
+    return path
+
+
+def fit_width(fig, width: float = NOTE_WIDTH, tries: int = 5):
+    """Resize the figure so that the saved (tight) file is `width` inches wide; text keeps its size."""
+    pad = 2 * plt.rcParams["savefig.pad_inches"]
+    for _ in range(tries):
+        fig.canvas.draw()
+        tight = fig.get_tightbbox(fig.canvas.get_renderer()).width + pad
+        if abs(tight - width) < 0.005:
+            break
+        w, h = fig.get_size_inches()
+        fig.set_size_inches(w + width - tight, h)
+    return fig
+
+
+def _save_note(fig, name):
+    """Vector version for the research note: no figure title (the note sets it), as wide as the note's text."""
+    fit_width(fig)
+    out = C.FIGURES / "note"
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / f"{name}.svg"
+    with plt.rc_context({"svg.hashsalt": name}):
+        fig.savefig(path, format="svg", metadata={"Date": None})
     plt.close(fig)
     return path
 
@@ -138,3 +166,79 @@ def sector_loadings_plot(avg: pd.DataFrame):
     fig.suptitle("Beyond the market: average loadings by sector", x=0.02, ha="left", fontsize=9)
     fig.tight_layout()
     return _save(fig, "fig4_sector_loadings")
+
+
+def rolling_pca_plot(roll: pd.DataFrame, roll_short: pd.DataFrame, note: bool = False):
+    """Market-factor share of variance and index volatility on trailing windows.
+
+    note=True draws the research-note version: panel titles instead of a figure title, vector output.
+    """
+    fig, (a, b) = plt.subplots(2, 1, figsize=(NOTE_WIDTH, 3.8) if note else (7.2, 3.9), sharex=True,
+                               gridspec_kw={"height_ratios": [1.6, 1], "hspace": 0.32 if note else 0.12})
+    a.plot(roll_short.index, roll_short["pc1_share"] * 100, color=MUTED, lw=0.9, label="Six-month windows")
+    a.plot(roll.index, roll["pc1_share"] * 100, color=ACCENT, lw=1.5, label="One-year windows")
+    hi = roll["pc1_share"].idxmax()
+    a.scatter([hi], [roll.loc[hi, "pc1_share"] * 100], color=ACCENT_DARK, s=14, zorder=3)
+    a.annotate(f"{roll.loc[hi, 'pc1_share']:.1%} (window to {hi:%b %Y})", (hi, roll.loc[hi, "pc1_share"] * 100),
+               xytext=(16, 5), textcoords="offset points", fontsize=8, color=INK)
+    lo21 = roll.loc["2021", "pc1_share"].idxmin()
+    a.scatter([lo21], [roll.loc[lo21, "pc1_share"] * 100], color=ACCENT_DARK, s=14, zorder=3)
+    a.annotate(f"{roll.loc[lo21, 'pc1_share']:.1%} (window to {lo21:%b %Y})", (lo21, roll.loc[lo21, "pc1_share"] * 100),
+               xytext=(0, -14), textcoords="offset points", ha="center", fontsize=8, color=INK)
+    a.set_ylim(10, 70)
+    a.legend(loc="upper left", ncol=2)
+    b.plot(roll.index, roll["benchmark_vol"] * 100, color=INK2, lw=1.2)
+    b.set_ylim(0, 40)
+    corr = roll["pc1_share"].corr(roll["benchmark_vol"])
+    b.text(0.01, 0.08, f"Correlation with the PC1 share across windows: {corr:.2f}", transform=b.transAxes,
+           fontsize=8, color=INK2)
+    if note:
+        a.set_title("A. Share of variance explained by the first component", loc="left")
+        a.set_ylabel("Share of variance (%)")
+        b.set_title("B. Annualised volatility of the Tracker Fund (2800.HK), same one-year windows", loc="left")
+        b.set_ylabel("Volatility (%)")
+        return _save_note(fig, "fig5_rolling_pca")
+    a.set_ylabel("PC1 share of\nvariance (%)")
+    a.set_title("The market factor's share of variance peaked in 2020, fell in 2021 and rose again from 2022", loc="left")
+    b.set_ylabel("HSI volatility,\none-year window (%)")
+    return _save(fig, "fig5_rolling_pca")
+
+
+def min_variance_plot(table: pd.DataFrame, note: bool = False):
+    """Out-of-sample volatility of minimum-variance portfolios by covariance estimator.
+
+    note=True draws the research-note version: no figure title, vector output.
+    """
+    methods = ["Sample covariance", "PCA, 1 factor", "PCA, 3 factors", "PCA, 5 factors",
+               "PCA, factors above noise bound", "Ledoit-Wolf shrinkage"]
+    labels = ["Sample covariance", "PCA, 1 factor", "PCA, 3 factors", "PCA, 5 factors",
+              "PCA, factors above noise bound", "Ledoit–Wolf shrinkage"]
+    fig, axes = plt.subplots(1, 2, figsize=(NOTE_WIDTH, 2.6) if note else (7.2, 2.7), sharey=True,
+                             gridspec_kw={"wspace": 0.08})
+    y = np.arange(len(methods))[::-1]
+    panels = [(252, "A. One-year estimation window"), (126, "B. Six-month estimation window")]
+    for ax, (win, title) in zip(axes, panels):
+        t = table[table["window_days"] == win].set_index(["weights", "method"])
+        base = t.loc[("unconstrained", "Sample covariance"), "annual_vol"] * 100
+        ax.axvline(base, color=REF, lw=0.7, ls="--")
+        for yi, m in zip(y, methods):
+            v = t.loc[("unconstrained", m), "annual_vol"] * 100
+            ax.scatter([v], [yi], color=ACCENT if m != "Sample covariance" else INK2, s=26, zorder=3)
+            if ("long-only", m) in t.index:
+                v2 = t.loc[("long-only", m), "annual_vol"] * 100
+                ax.scatter([v2], [yi], facecolor="white", edgecolor=ACCENT if m != "Sample covariance" else INK2,
+                           s=26, lw=1.1, zorder=3)
+        ax.set_xlim(11.5, 15.5)
+        ax.set_title(title, loc="left")
+        ax.grid(axis="y", visible=False)
+    axes[0].set_yticks(y, labels)
+    axes[0].scatter([], [], color=ACCENT, s=26, label="Unconstrained")
+    axes[0].scatter([], [], facecolor="white", edgecolor=ACCENT, s=26, lw=1.1, label="Long-only")
+    axes[0].legend(loc="lower right", handlelength=1.0, handletextpad=0.4)
+    fig.supxlabel("Out-of-sample annualised volatility (%)", fontsize=8, y=-0.02)
+    if note:
+        return _save_note(fig, "fig6_min_variance")
+    fig.subplots_adjust(top=0.80)
+    fig.suptitle("Factor models and shrinkage keep risk low when the estimation window is short",
+                 x=0.02, ha="left", fontsize=9, y=0.99)
+    return _save(fig, "fig6_min_variance")

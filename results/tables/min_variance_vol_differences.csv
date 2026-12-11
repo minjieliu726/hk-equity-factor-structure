@@ -1,0 +1,13 @@
+window_days,method,vol_minus_sample,ci_low,ci_high
+252,"PCA, 1 factor",0.009681,0.000863,0.019486
+252,"PCA, 3 factors",-0.001316,-0.00506,0.002393
+252,"PCA, 5 factors",-0.003379,-0.006757,6.8e-05
+252,"PCA, factors above noise bound",-0.001257,-0.00475,0.002195
+252,Ledoit-Wolf shrinkage,-0.006804,-0.00915,-0.004539
+252,Equal weight,0.077784,0.06096,0.095074
+126,"PCA, 1 factor",-0.012555,-0.020007,-0.003494
+126,"PCA, 3 factors",-0.023779,-0.028824,-0.018947
+126,"PCA, 5 factors",-0.024854,-0.02959,-0.020268
+126,"PCA, factors above noise bound",-0.021519,-0.02703,-0.01567
+126,Ledoit-Wolf shrinkage,-0.02373,-0.028315,-0.019138
+126,Equal weight,0.055214,0.040121,0.071756

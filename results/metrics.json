@@ -137,5 +137,200 @@
       "eigenvalues_above_noise_bound": 5,
       "corr_pc1_with_hsi": 0.9251
     }
+  },
+  "time_variation": {
+    "universe": "63 stocks with complete data, 2016-2025",
+    "window_days": 252,
+    "step_days": 21,
+    "windows": 106,
+    "first_window_end": "2017-01-11",
+    "last_window_end": "2025-12-29",
+    "pc1_share_mean": 0.3642,
+    "pc1_share_max": [
+      "2020-06-10",
+      0.5047
+    ],
+    "pc1_share_min": [
+      "2018-01-18",
+      0.1977
+    ],
+    "pc1_share_min_2021": [
+      "2021-11-19",
+      0.2111
+    ],
+    "pc1_share_window_to_end_2022": [
+      "2022-12-28",
+      0.404
+    ],
+    "pc1_share_yearly_mean": {
+      "2017": 0.2818,
+      "2018": 0.2982,
+      "2019": 0.3859,
+      "2020": 0.4546,
+      "2021": 0.276,
+      "2022": 0.3172,
+      "2023": 0.4086,
+      "2024": 0.4365,
+      "2025": 0.4246
+    },
+    "corr_pc1_share_with_hsi_vol": 0.6235,
+    "eigenvalues_above_bound_counts": {
+      "1": 2,
+      "2": 23,
+      "3": 69,
+      "4": 12
+    },
+    "noise_bound_252d": 2.25,
+    "six_month_windows": {
+      "windows": 112,
+      "pc1_share_max": [
+        "2020-05-12",
+        0.5739
+      ],
+      "corr_pc1_share_with_hsi_vol": 0.6962
+    },
+    "all_stocks_windows": {
+      "stocks_min": 63,
+      "stocks_max": 85,
+      "corr_with_fixed_universe": 0.9908
+    }
+  },
+  "out_of_sample": {
+    "universe": "63 stocks with complete data, 2016-2025",
+    "rebalance_every_days": 21,
+    "first_rebalance": "2017-01-12",
+    "last_day": "2025-12-31",
+    "days": 2207,
+    "rebalances": 106,
+    "annual_vol": {
+      "252d_unconstrained": {
+        "Sample covariance": 0.1283,
+        "PCA, 1 factor": 0.138,
+        "PCA, 3 factors": 0.127,
+        "PCA, 5 factors": 0.125,
+        "PCA, factors above noise bound": 0.1271,
+        "Ledoit-Wolf shrinkage": 0.1215,
+        "Equal weight": 0.2061
+      },
+      "252d_long-only": {
+        "Sample covariance": 0.133,
+        "PCA, 1 factor": 0.1343,
+        "PCA, 3 factors": 0.1342,
+        "PCA, 5 factors": 0.1345,
+        "PCA, factors above noise bound": 0.1348,
+        "Ledoit-Wolf shrinkage": 0.1305,
+        "Equal weight": 0.2061
+      },
+      "126d_unconstrained": {
+        "Sample covariance": 0.1477,
+        "PCA, 1 factor": 0.1351,
+        "PCA, 3 factors": 0.1239,
+        "PCA, 5 factors": 0.1228,
+        "PCA, factors above noise bound": 0.1262,
+        "Ledoit-Wolf shrinkage": 0.124,
+        "Equal weight": 0.2029
+      }
+    },
+    "turnover": {
+      "252d_unconstrained": {
+        "Sample covariance": 1.024,
+        "PCA, 1 factor": 0.2867,
+        "PCA, 3 factors": 0.5081,
+        "PCA, 5 factors": 0.5872,
+        "PCA, factors above noise bound": 0.5106,
+        "Ledoit-Wolf shrinkage": 0.5756
+      },
+      "252d_long-only": {
+        "Sample covariance": 0.2631,
+        "PCA, 1 factor": 0.1756,
+        "PCA, 3 factors": 0.2427,
+        "PCA, 5 factors": 0.2637,
+        "PCA, factors above noise bound": 0.2468,
+        "Ledoit-Wolf shrinkage": 0.2219
+      },
+      "126d_unconstrained": {
+        "Sample covariance": 2.5425,
+        "PCA, 1 factor": 0.5224,
+        "PCA, 3 factors": 0.8229,
+        "PCA, 5 factors": 0.9195,
+        "PCA, factors above noise bound": 0.7728,
+        "Ledoit-Wolf shrinkage": 0.9182
+      }
+    },
+    "gross_exposure_252d_unconstrained": {
+      "Sample covariance": 3.0855,
+      "PCA, 1 factor": 2.0418,
+      "PCA, 3 factors": 2.3635,
+      "PCA, 5 factors": 2.4459,
+      "PCA, factors above noise bound": 2.3644,
+      "Ledoit-Wolf shrinkage": 2.3084
+    },
+    "vol_minus_sample_with_95ci": {
+      "252d": {
+        "PCA, 1 factor": [
+          0.0097,
+          0.0009,
+          0.0195
+        ],
+        "PCA, 3 factors": [
+          -0.0013,
+          -0.0051,
+          0.0024
+        ],
+        "PCA, 5 factors": [
+          -0.0034,
+          -0.0068,
+          0.0001
+        ],
+        "PCA, factors above noise bound": [
+          -0.0013,
+          -0.0048,
+          0.0022
+        ],
+        "Ledoit-Wolf shrinkage": [
+          -0.0068,
+          -0.0092,
+          -0.0045
+        ],
+        "Equal weight": [
+          0.0778,
+          0.061,
+          0.0951
+        ]
+      },
+      "126d": {
+        "PCA, 1 factor": [
+          -0.0126,
+          -0.02,
+          -0.0035
+        ],
+        "PCA, 3 factors": [
+          -0.0238,
+          -0.0288,
+          -0.0189
+        ],
+        "PCA, 5 factors": [
+          -0.0249,
+          -0.0296,
+          -0.0203
+        ],
+        "PCA, factors above noise bound": [
+          -0.0215,
+          -0.027,
+          -0.0157
+        ],
+        "Ledoit-Wolf shrinkage": [
+          -0.0237,
+          -0.0283,
+          -0.0191
+        ],
+        "Equal weight": [
+          0.0552,
+          0.0401,
+          0.0718
+        ]
+      }
+    },
+    "tracker_fund_vol_same_days": 0.222
   }
 }

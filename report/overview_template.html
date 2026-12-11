@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project overview: Factor Structure of Hong Kong Large-Cap Equities</title>
+<!-- Page 1 of the research note. report/build_note.py fills in the dollar-sign fields from results/. -->
+<style>
+@font-face { font-family: "SS4"; src: url("$FONT_SS4_400") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "SS4"; src: url("$FONT_SS4_400I") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "SS4"; src: url("$FONT_SS4_600") format("woff2"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "InterW"; src: url("$FONT_INTER_400") format("woff2"); font-weight: 400; }
+@font-face { font-family: "InterW"; src: url("$FONT_INTER_500") format("woff2"); font-weight: 500; }
+@font-face { font-family: "InterW"; src: url("$FONT_INTER_600") format("woff2"); font-weight: 600; }
+@page { size: A4; margin: 0; }
+:root { --ink: #1d1d1b; --ink2: #55544f; --ink3: #8a8983; --blue: #1f4e8c; --rule: #dcdbd3; --wash: #f6f5f0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 210mm; height: 297mm; }
+body { font-family: "SS4", "Source Serif 4", Georgia, serif; color: var(--ink); font-size: 9.6pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { position: relative; width: 210mm; height: 297mm; padding: 0 54pt; overflow: hidden; }
+.topbar { position: absolute; top: 0; left: 0; right: 0; height: 5pt; background: var(--blue); }
+.kicker { font-family: "InterW", Inter, sans-serif; font-weight: 600; font-size: 7.4pt; letter-spacing: 0.16em; color: var(--blue); text-transform: uppercase; padding-top: 40pt; }
+h1 { font-weight: 600; font-size: 23pt; line-height: 1.12; margin-top: 8pt; letter-spacing: -0.005em; }
+.sub { font-style: italic; font-size: 11.5pt; color: var(--ink2); margin-top: 5pt; line-height: 1.35; }
+.meta { font-family: "InterW", Inter, sans-serif; font-size: 8.2pt; color: var(--ink2); margin-top: 7pt; }
+.meta b { color: var(--ink); font-weight: 600; }
+h2 { font-family: "InterW", Inter, sans-serif; font-weight: 600; font-size: 10.5pt; margin: 11pt 0 5pt; display: flex; align-items: baseline; gap: 7pt; }
+h2 .n { color: var(--blue); }
+
+/* pipeline */
+.pipe { position: relative; margin-top: 2pt; }
+.step { display: grid; grid-template-columns: 24pt 1fr 110pt; column-gap: 11pt; align-items: start; padding: 4.5pt 0 5pt; border-top: 0.6pt solid var(--rule); position: relative; }
+.step:last-child { border-bottom: 0.6pt solid var(--rule); }
+.dot { width: 18pt; height: 18pt; border-radius: 50%; background: var(--blue); color: #fff; font-family: "InterW", Inter, sans-serif; font-weight: 600; font-size: 8.4pt; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; margin-top: 1pt; box-shadow: 0 0 0 2pt #fff; }
+.step.new .dot { background: #fff; color: var(--blue); border: 1.2pt solid var(--blue); }
+.pipe .vline { position: absolute; left: 9pt; width: 1.2pt; background: #b9c8dc; z-index: 1; }
+.sname { font-family: "InterW", Inter, sans-serif; font-weight: 600; font-size: 8.4pt; color: var(--ink); margin-right: 4pt; }
+.tag { font-family: "InterW", Inter, sans-serif; font-weight: 600; font-size: 6.6pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); margin-right: 4pt; }
+.sdesc { font-size: 8.7pt; line-height: 1.38; padding-top: 1.5pt; }
+.snum { font-family: "InterW", Inter, sans-serif; font-size: 7.6pt; line-height: 1.35; color: var(--blue); font-weight: 500; padding-top: 3pt; }
+.snum span { display: block; }
+
+/* tiles */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 12pt; margin-top: 2pt; }
+.tile { border-top: 2.2pt solid var(--blue); padding-top: 6pt; }
+.tile .v { font-weight: 600; font-size: 19pt; color: var(--blue); line-height: 1.05; white-space: nowrap; }
+.tile .v small { font-size: 11pt; color: var(--ink2); font-weight: 400; }
+.tile .l { font-family: "InterW", Inter, sans-serif; font-size: 7.3pt; color: var(--ink2); line-height: 1.38; margin-top: 4pt; }
+
+/* findings */
+ul.f { list-style: none; }
+ul.f li { position: relative; padding-left: 12pt; margin-bottom: 3.5pt; font-size: 8.9pt; line-height: 1.4; }
+ul.f li::before { content: ""; position: absolute; left: 0; top: 5pt; width: 4.5pt; height: 4.5pt; background: var(--blue); }
+ul.f li b { font-weight: 600; }
+
+.foot { position: absolute; left: 54pt; right: 54pt; bottom: 30pt; border-top: 0.6pt solid var(--rule); padding-top: 6pt; font-family: "InterW", Inter, sans-serif; font-size: 7pt; color: var(--ink3); display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar"></div>
+  <div class="kicker">Project overview · Data workflow · Second edition</div>
+  <h1>From raw prices to a validated factor model</h1>
+  <div class="sub">How the data behind the note were sourced, cleaned, rebuilt, tested and extended</div>
+  <div class="meta"><b>LIU Minjie</b> · Independent project · Python (pandas, NumPy, SciPy) · Full research note on pages 2–$LAST_PAGE</div>
+
+  <h2><span class="n">A</span>Workflow</h2>
+  <div class="pipe"><div class="vline"></div>
+    <div class="step">
+      <div class="dot">1</div>
+      <div class="sdesc"><span class="sname">Collect</span>Took the 85 Hang Seng Index constituents at 30 June 2025 from an HSI tracking fund’s holdings; downloaded daily prices and dividends from Yahoo Finance, with 2800.HK as the total-return benchmark.</div>
+      <div class="snum"><span>85 stocks</span><span>2 Jan 2015 – 22 Oct 2026</span></div>
+    </div>
+    <div class="step">
+      <div class="dot">2</div>
+      <div class="sdesc"><span class="sname">Clean</span>Removed three typhoon closures; flagged pre-listing placeholder rows, 12 vendor days with spurious zero volume and stock-specific suspensions; built total returns from dividend- and split-adjusted closes.</div>
+      <div class="snum"><span>2,904 trading days</span><span>after cleaning</span></div>
+    </div>
+    <div class="step">
+      <div class="dot">3</div>
+      <div class="sdesc"><span class="sname">Reconstruct and validate</span>Hang Seng Bank (0011), delisted in January 2026, is missing from Yahoo Finance: rebuilt its total returns from Eastmoney’s additively adjusted prices by recovering 44 cash dividends, then tested the method on HSBC (0005), which both sources cover.</div>
+      <div class="snum"><span>HSBC test: 39/39 dividends</span><span>Return correlation 0.9999</span></div>
+    </div>
+    <div class="step">
+      <div class="dot">4</div>
+      <div class="sdesc"><span class="sname">Model</span>Used the longest window with complete data for 84 constituents (only Midea, listed September 2024, is excluded); standardised returns, ran PCA on the correlation matrix and separated factors from noise with the Marchenko–Pastur bound.</div>
+      <div class="snum"><span>84 stocks × 1,064 days</span><span>Sep 2021 – Dec 2025</span></div>
+    </div>
+    <div class="step">
+      <div class="dot">5</div>
+      <div class="sdesc"><span class="sname">Test and report</span>Re-estimated with the covariance matrix, weekly returns and a 2016–2025 window of 63 stocks, and compared loadings across the two halves of the sample; the code reproduces every number and table, and tests check them.</div>
+      <div class="snum"><span>4 specifications</span><span>Split-half congruence 0.99</span></div>
+    </div>
+    <div class="step new">
+      <div class="dot">6</div>
+      <div class="sdesc"><span class="tag">New</span><span class="sname">Extend</span>Re-ran the PCA on rolling one-year windows (63 stocks, 2016–2025) and tested factor-model covariance matrices out of sample in monthly minimum-variance portfolios.</div>
+      <div class="snum"><span>$WINDOWS windows · $REBAL rebalances</span><span>$OOS_DAYS out-of-sample days</span></div>
+    </div>
+  </div>
+
+  <h2><span class="n">B</span>Results in four numbers</h2>
+  <div class="tiles">
+    <div class="tile"><div class="v">39.5%</div><div class="l">of total variance explained by the first component, which correlates 0.97 with the HSI</div></div>
+    <div class="tile"><div class="v">63%</div><div class="l">of the average stock’s daily variance is firm-specific, not explained by the HSI</div></div>
+    <div class="tile"><div class="v">$ROLL_RANGE</div><div class="l">range of the first component’s share of variance on rolling one-year windows, 2017–2025</div></div>
+    <div class="tile"><div class="v">$P5_6M <small>vs $S6</small></div><div class="l">out-of-sample volatility: five-factor model vs sample covariance, six-month window</div></div>
+  </div>
+
+  <h2><span class="n">C</span>What the data show</h2>
+  <ul class="f">
+    <li><b>One market factor.</b> All 84 stocks load positively on the first component, so it moves every stock in the same direction; its eigenvalue of 33.2 is twenty times the noise bound of 1.64.</li>
+    <li><b>Four more factors clear the noise bound; the rest is mostly stock-specific.</b> The next three capture China internet and healthcare growth versus utilities and state-owned banks (6.1% of variance), mainland commodity and telecom SOEs versus Hong Kong rate-sensitive assets (3.5%), and mainland property (2.6%). Retaining 90% of variance takes 49 of 84 components.</li>
+    <li><b>The market factor’s weight moves with volatility.</b> On rolling one-year windows its share ranged from $ROLL_MIN1 to $ROLL_MAX1, correlating $ROLL_CORR with index volatility; it fell to $ROLL_2021 in late 2021 and rose to $ROLL_2022 over 2022.</li>
+    <li><b>Factor structure pays off out of sample when data are short.</b> In minimum-variance portfolios, factor models with three or more factors match the sample covariance’s risk at about half the turnover on one-year windows, and cut volatility from $S6 to $SIX_FM on six-month windows.</li>
+    <li><b>Limits are stated.</b> Survivorship bias from the June 2025 constituent list, factors that describe co-movement rather than priced risk premia, one market regime behind the second and fourth components, and a backtest without trading costs.</li>
+  </ul>
+
+  <div class="foot"><span>LIU Minjie · Project overview · github.com/minjieliu726/hk-equity-factor-structure</span><span>Sections 6 and 7 are new in this edition</span></div>
+</div>
+
+<script>
+const dots = document.querySelectorAll('.pipe .dot'), pipe = document.querySelector('.pipe'), line = document.querySelector('.pipe .vline');
+const pr = pipe.getBoundingClientRect(), a = dots[0].getBoundingClientRect(), b = dots[dots.length-1].getBoundingClientRect();
+line.style.top = (a.top + a.height/2 - pr.top) + 'px'; line.style.height = (b.top - a.top) + 'px';
+</script>
+</body>
+</html>
