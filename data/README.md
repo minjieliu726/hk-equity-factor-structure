@@ -10,8 +10,11 @@
 | `raw/hk0011_eastmoney_20150102_20260114.csv.gz` | **no** | Eastmoney daily bars: Hang Seng Bank (`0011.HK`, delisted January 2026), plus HSBC (`0005.HK`) and Tencent (`0700.HK`) for cross-source checks |
 
 The raw price files are not redistributed because the vendors' terms do not allow it.
-To rerun the pipeline, place files with the same names in `data/raw/`;
-`scripts/run_all.py` compares them with `SHA256SUMS` before it starts.
+`python scripts/fetch_raw_data.py` downloads them again from the same two APIs (Yahoo Finance's chart API with
+dividends and splits; Eastmoney's k-line API, unadjusted and backward-adjusted) and writes them in the same
+format under the same names. `scripts/run_all.py` compares the files with `SHA256SUMS` before it starts. Vendors
+revise history, so a fresh download will usually not match the checksums exactly; the pipeline then says so and
+runs on the new files.
 
 ## Raw file columns
 

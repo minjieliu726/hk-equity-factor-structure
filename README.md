@@ -12,7 +12,7 @@ time on rolling windows and test it out of sample, by building minimum-variance 
 covariance matrices. One script reproduces every number in the research note, and the test suite checks the
 headline figures.
 
-📄 **Research note (second edition, 11 pages including a one-page project overview):** [`report/LIU_Minjie_Research_Note_HK_Equity_Factor_Structure.pdf`](report/LIU_Minjie_Research_Note_HK_Equity_Factor_Structure.pdf)
+📄 **Research note (second edition, 12 pages including a one-page project overview):** [`report/LIU_Minjie_Research_Note_HK_Equity_Factor_Structure.pdf`](report/LIU_Minjie_Research_Note_HK_Equity_Factor_Structure.pdf)
 
 ## Key results
 
@@ -24,8 +24,9 @@ headline figures.
 | How many dimensions? | **49 of 84** components are needed to keep 90% of variance |
 | What does it mean for covariance estimation? | A five-factor model needs **509** parameters instead of 3,570 |
 | Is it robust? | First-component share stays between **36.0% and 43.7%** across four specifications |
-| Does the market factor's weight change over time? | On one-year rolling windows (63 stocks, 2016–2025) its share ranges from **19.8% to 50.5%** (peak: window to June 2020); it fell to 21.1% in late 2021 and rose to 40.4% over 2022, and it moves with index volatility (correlation **0.62**) |
-| Does the factor structure help out of sample? | Minimum-variance portfolios re-estimated monthly: with one year of data, PCA factor models match the sample covariance's risk (**12.7%** vs 12.8% volatility) at **half the turnover**; with six months of data they cut it from **14.8% to 12.3–12.6%**. Shrinkage toward constant correlation does as well or slightly better |
+| Does the market factor's weight change over time? | On one-year rolling windows (63 stocks, 2016–2025) its share ranges from **19.8% to 50.5%** (peak: window to June 2020); it fell to 21.1% in late 2021 and rose to 40.4% over 2022, and it moves with index volatility (correlation **0.62**, 95% interval 0.28 to 0.87 from a block bootstrap that respects the overlap of the windows) |
+| Does the factor structure help out of sample? | Minimum-variance portfolios re-estimated monthly: with one year of data, PCA factor models with three or more factors match the sample covariance's risk (**12.5–12.7%** vs 12.8% volatility) at **about half the turnover**; with six months of data they cut it from **14.8% to 12.3–12.6%**. A one-factor model does worse; shrinkage toward constant correlation does as well or slightly better |
+| Can the estimators forecast their own risk? | Not well: every one understates the risk of the portfolio it optimises. With one year of data the sample covariance forecasts **8.2%** and delivers 12.8% (bias statistic **1.64**; 2.43 with six months). Shrinkage is least biased (1.40), and the unoptimised equal-weight portfolio is forecast almost without bias (1.07), so most of the error comes from optimisation |
 
 Sample: 84 constituents with complete data, 1,064 trading days from 1 September 2021 to 31 December 2025.
 
@@ -114,7 +115,9 @@ The market factor is essentially fixed, the next two are persistent, and PC4 lar
 days as a check), moved forward 21 days at a time, for the 63 stocks with complete data from 2016 to 2025. The
 noise bound for a one-year window is 2.25. Between two and four eigenvalues exceed it in 104 of 106 windows.
 Letting the universe vary to every stock with complete data in each window (63 to 85 stocks) gives a series
-that correlates 0.99 with the fixed-universe one.
+that correlates 0.99 with the fixed-universe one. Consecutive windows share 11/12 of their days, so the 106 points
+are far from independent: the 95% interval for the correlation of 0.62 with index volatility, 0.28 to 0.87,
+comes from a moving-block bootstrap that resamples blocks of 12 windows (one year).
 
 **Out-of-sample test.** Every 21 trading days, each estimator below is fitted to the trailing window and the
 fully invested global minimum-variance portfolio is held for the next 21 days. Out-of-sample period:
@@ -136,6 +139,26 @@ absolute weight changes per rebalance, one-year window. The Tracker Fund's volat
 Long-only weights narrow the differences (13.0% to 13.5% for all estimators), and all results are in
 [`results/tables/min_variance_out_of_sample.csv`](results/tables/min_variance_out_of_sample.csv).
 
+**Risk forecasts.** A covariance estimate also predicts the risk of the portfolio built from it, √(w′Σ̂w). The
+bias statistic is the standard deviation of daily out-of-sample returns divided by their predicted volatility:
+1 for unbiased forecasts, above 1 when risk was underestimated.
+
+| Estimator | Forecast, 1-year window | Realised | Bias statistic | Forecast, 6-month window | Realised | Bias statistic |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Sample covariance | 8.2% | 12.8% | 1.64 | 6.2% | 14.8% | 2.43 |
+| PCA, 1 factor | 7.0% | 13.8% | 2.09 | 6.5% | 13.5% | 2.15 |
+| PCA, 3 factors | 8.3% | 12.7% | 1.59 | 7.3% | 12.4% | 1.72 |
+| PCA, 5 factors | 8.3% | 12.5% | 1.56 | 7.3% | 12.3% | 1.73 |
+| PCA, factors above noise bound | 8.3% | 12.7% | 1.60 | 7.2% | 12.6% | 1.77 |
+| Ledoit–Wolf shrinkage | 9.2% | 12.2% | 1.40 | 8.2% | 12.4% | 1.55 |
+| Equal weight (forecast with the sample covariance) | 20.5% | 20.6% | 1.07 | 20.4% | 20.3% | 1.08 |
+
+Unconstrained weights; forecasts are the annualised root mean square of the predicted daily volatility. Every
+optimised portfolio is riskier than its estimator predicted, while the equally weighted portfolio, which is not
+optimised, is forecast almost without bias by the same sample covariance: most of the error is the optimiser
+loading on directions in which the estimate understates risk. Factor structure reduces the bias mainly with short
+windows, and shrinkage reduces it most.
+
 ## Reproduce
 
 ```bash
@@ -143,11 +166,20 @@ git clone https://github.com/minjieliu726/hk-equity-factor-structure.git
 cd hk-equity-factor-structure
 python -m pip install -r requirements.txt
 
-# place the two raw files in data/raw/ (see data/README.md), then:
-python scripts/run_all.py     # checks SHA-256, rebuilds results/ in about 90 seconds
-python -m pytest -q           # unit tests + a full rebuild when the raw files are present
-python report/build_note.py --fonts PATH/TO/FONTS   # optional: rebuilds the PDF note (Playwright + Chrome)
+python -m pip install requests
+python scripts/fetch_raw_data.py  # downloads the two raw files from Yahoo Finance and Eastmoney into data/raw/
+python scripts/run_all.py         # checks them against SHA-256, rebuilds results/ in about 30 seconds
+python -m pytest -q               # unit tests, a check of every published number, and a full rebuild when the raw files are present
+
+# optional: rebuild the PDF note (needs Playwright with Chrome, a math font such as Latin Modern Math, and
+# the text fonts: npm install @fontsource/inter @fontsource/source-serif-4)
+python report/build_note.py --fonts node_modules/@fontsource
 ```
+
+Vendors revise their price history (adjusted closes are recomputed after every dividend), so a fresh download
+does not match `data/SHA256SUMS` byte for byte: `run_all.py` reports the mismatch and rebuilds everything from the
+new files, and `pytest` then shows which published numbers moved. With the original files, two consecutive runs
+give byte-identical results, tables and figures.
 
 Without the raw files the unit tests still run, and `tests/test_results.py` checks the published
 `results/metrics.json` against the numbers in the report; that is what the CI badge shows.
@@ -162,7 +194,9 @@ Without the raw files the unit tests still run, and `tests/test_results.py` chec
 │   ├── rolling.py         rolling-window PCA
 │   ├── portfolio.py       covariance estimators, minimum-variance backtest, block bootstrap
 │   └── figures.py         figures used in this README and the note
-├── scripts/run_all.py     end-to-end pipeline → results/
+├── scripts/
+│   ├── fetch_raw_data.py  downloads the raw files from Yahoo Finance and Eastmoney
+│   └── run_all.py         end-to-end pipeline → results/
 ├── results/
 │   ├── metrics.json       every headline number
 │   ├── tables/            eigenvalues, loadings, sector averages, robustness, data quality,
@@ -209,6 +243,7 @@ the code and checked with the tests in this repository.
 
 - **数据处理**：整合 Yahoo Finance 与东方财富两个数据源，覆盖 2015–2026 年日线数据。剔除 3 个台风休市日和上市前占位数据，标记 12 个零成交量异常日和个股零成交量日；已退市的恒生银行从东方财富的复权价格中还原 44 次派息、重建总收益，并用汇丰做双源交叉验证（39 次派息全部对上，日收益相关系数 0.9999）。
 - **主要结论**：84 只股票、1,064 个交易日的样本中，第一主成分（市场因子）解释 39.5% 的方差，与恒指相关系数 0.97；5 个特征值高于随机矩阵噪声边界；保留 90% 方差需要 49 个主成分。换用协方差矩阵、周频数据和 2016–2025 年窗口后结论稳健。
-- **时间变化（滚动窗口）**：对 2016–2025 年数据完整的 63 只股票，用一年滚动窗口重做 PCA。市场因子解释的方差在 19.8% 到 50.5% 之间变化，最高出现在截至 2020 年 6 月的窗口；2021 年末降到 21.1%，2022 年回升到 40.4%，与恒指波动率的相关系数为 0.62。
-- **样本外检验**：每月用过去的数据估计协方差矩阵，构建最小方差组合并持有一个月。用一年数据时，PCA 因子模型的样本外波动率与样本协方差相当（12.7% 对 12.8%），换手率减半；用半年数据时，PCA 把波动率从 14.8% 降到 12.3%–12.6%。收缩估计的效果与 PCA 相当或略好。
-- **复现**：`python scripts/run_all.py` 一条命令重建全部表格和图；`pytest` 自动核对报告中的数字。
+- **时间变化（滚动窗口）**：对 2016–2025 年数据完整的 63 只股票，用一年滚动窗口重做 PCA。市场因子解释的方差在 19.8% 到 50.5% 之间变化，最高出现在截至 2020 年 6 月的窗口；2021 年末降到 21.1%，2022 年回升到 40.4%，与恒指波动率的相关系数为 0.62（考虑窗口重叠的块自助法 95% 区间为 0.28–0.87）。
+- **样本外检验**：每月用过去的数据估计协方差矩阵，构建最小方差组合并持有一个月。用一年数据时，3 个及以上因子的 PCA 模型样本外波动率与样本协方差相当（12.5%–12.7% 对 12.8%），换手率约减半；用半年数据时，把波动率从 14.8% 降到 12.3%–12.6%。单因子模型反而更差；收缩估计的效果与 PCA 相当或略好。
+- **风险预测偏差**：所有估计方法都低估了自己优化出的组合的风险。用一年数据时，样本协方差预测波动率 8.2%，实际为 12.8%（偏差统计量 1.64，半年窗口为 2.43）；收缩估计偏差最小（1.40）。未经优化的等权组合几乎无偏（1.07），说明误差主要来自优化过程放大了估计误差。
+- **复现**：`python scripts/fetch_raw_data.py` 从 Yahoo Finance 和东方财富重新下载原始数据；`python scripts/run_all.py` 一条命令重建全部表格和图（用原始数据连续运行两次，结果逐字节一致）；`pytest` 自动核对报告中的数字。数据商会修订历史数据，新下载的文件与 SHA-256 校验值不一致时，流水线会提示并照常运行。

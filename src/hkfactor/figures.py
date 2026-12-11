@@ -1,6 +1,8 @@
 """Figures for the README and the research note."""
 from __future__ import annotations
 
+import functools
+
 import matplotlib
 
 matplotlib.use("Agg")
@@ -22,7 +24,9 @@ REF = "#8a8983"
 BLUE_RAMP = ["#f7fafe", "#cde2fb", "#86b6ef", "#3987e5", "#1c5cab", "#0d366b"]
 
 _available = {f.name for f in font_manager.fontManager.ttflist}
-plt.rcParams.update({
+# The style is applied inside each plotting function, on top of Matplotlib's defaults, so a figure comes out
+# the same however this module is called (pipeline, tests or a notebook with its own settings).
+STYLE = {
     "font.family": "Inter" if "Inter" in _available else "DejaVu Sans",
     "font.size": 8, "axes.titlesize": 9, "axes.labelsize": 8,
     "xtick.labelsize": 7.5, "ytick.labelsize": 7.5,
@@ -32,7 +36,18 @@ plt.rcParams.update({
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.5,
     "xtick.major.size": 0, "ytick.major.size": 0, "legend.frameon": False,
     "savefig.bbox": "tight", "savefig.pad_inches": 0.05, "figure.dpi": 100,
-})
+    "svg.hashsalt": "hkfactor",
+}
+
+
+def _styled(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        with plt.rc_context():
+            plt.rcdefaults()
+            plt.rcParams.update(STYLE)
+            return func(*args, **kwargs)
+    return wrapper
 
 
 NOTE_WIDTH = 487.3 / 72  # text width of the research note in inches (A4 with 54 pt side margins)
@@ -71,6 +86,7 @@ def _save_note(fig, name):
     return path
 
 
+@_styled
 def correlation_heatmap(X: pd.DataFrame, sectors: pd.Series, pc1: pd.Series):
     order = []
     for s in C.SECTOR_ORDER:
@@ -100,6 +116,7 @@ def correlation_heatmap(X: pd.DataFrame, sectors: pd.Series, pc1: pd.Series):
     return _save(fig, "fig1_correlation_heatmap")
 
 
+@_styled
 def eigenvalue_plot(eigenvalues: pd.Series, cumulative: pd.Series, bound: float):
     k = np.arange(1, len(eigenvalues) + 1)
     fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 2.9))
@@ -125,6 +142,7 @@ def eigenvalue_plot(eigenvalues: pd.Series, cumulative: pd.Series, bound: float)
     return _save(fig, "fig2_eigenvalues")
 
 
+@_styled
 def pc1_vs_hsi(pc1_returns: pd.Series, hsi_returns: pd.Series):
     growth = pd.DataFrame({"PC1 portfolio": (1 + pc1_returns).cumprod() * 100,
                            "HSI (Tracker Fund 2800.HK)": (1 + hsi_returns).cumprod() * 100})
@@ -142,6 +160,7 @@ def pc1_vs_hsi(pc1_returns: pd.Series, hsi_returns: pd.Series):
     return _save(fig, "fig3_pc1_vs_hsi")
 
 
+@_styled
 def sector_loadings_plot(avg: pd.DataFrame):
     avg = avg.sort_values("PC2", ascending=True)
     labels = [C.SECTOR_SHORT.get(s, s) for s in avg.index]
@@ -168,6 +187,7 @@ def sector_loadings_plot(avg: pd.DataFrame):
     return _save(fig, "fig4_sector_loadings")
 
 
+@_styled
 def rolling_pca_plot(roll: pd.DataFrame, roll_short: pd.DataFrame, note: bool = False):
     """Market-factor share of variance and index volatility on trailing windows.
 
@@ -204,6 +224,7 @@ def rolling_pca_plot(roll: pd.DataFrame, roll_short: pd.DataFrame, note: bool = 
     return _save(fig, "fig5_rolling_pca")
 
 
+@_styled
 def min_variance_plot(table: pd.DataFrame, note: bool = False):
     """Out-of-sample volatility of minimum-variance portfolios by covariance estimator.
 

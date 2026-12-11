@@ -80,6 +80,12 @@ def check_extensions(m):
     assert d1["Ledoit-Wolf shrinkage"] == [-0.0068, -0.0092, -0.0045]
     assert d6["PCA, factors above noise bound"] == [-0.0215, -0.027, -0.0157]
     assert o["tracker_fund_vol_same_days"] == 0.222
+    assert t["corr_pc1_share_with_hsi_vol_95ci_block_bootstrap"] == [0.2767, 0.8711]
+    f1, f6 = o["risk_forecast"]["252d_unconstrained"], o["risk_forecast"]["126d_unconstrained"]
+    assert (f1["Sample covariance"]["predicted_vol"], f1["Sample covariance"]["bias_statistic"]) == (0.082, 1.6432)
+    assert (f1["Ledoit-Wolf shrinkage"]["bias_statistic"], f1["Equal weight"]["bias_statistic"]) == (1.4023, 1.0712)
+    assert (f6["Sample covariance"]["predicted_vol"], f6["Sample covariance"]["bias_statistic"]) == (0.062, 2.4324)
+    assert (f6["PCA, factors above noise bound"]["bias_statistic"], f6["Ledoit-Wolf shrinkage"]["bias_statistic"]) == (1.7735, 1.5531)
 
 
 def test_published_metrics_match_report():

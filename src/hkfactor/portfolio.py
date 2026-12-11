@@ -97,27 +97,48 @@ def gmv_weights(sigma: np.ndarray, long_only: bool = False, w0: np.ndarray | Non
 
 
 def backtest(X: pd.DataFrame, estimator: Callable | None, window: int = C.TRADING_DAYS, step: int = 21,
-             long_only: bool = False) -> tuple[pd.Series, pd.DataFrame]:
+             long_only: bool = False, forecast: bool = False):
     """Re-estimate on the trailing `window` days every `step` days and hold the weights for the next `step` days.
 
     Weights at a rebalance use only returns before that day. Stocks with no price change in a window get zero
-    weight. estimator=None gives the equal-weight portfolio. Returns daily out-of-sample returns and the weights.
+    weight. estimator=None gives the equal-weight portfolio. Returns daily out-of-sample returns and the weights;
+    with forecast=True also the daily volatility that the estimator predicted for the portfolio it chose
+    (sqrt(w' S w), constant within each holding period). Equal weight, which uses no estimator, is predicted with
+    the sample covariance: a baseline for forecast errors that do not come from optimisation.
     """
     R = X.to_numpy()
     T, N = R.shape
-    out, weights, dates = [], [], []
+    out, weights, dates, predicted = [], [], [], []
     for start in range(window, T, step):
         W = R[start - window:start]
         w = np.full(N, 1.0 / N)
+        pred = float(np.sqrt(w @ np.cov(W, rowvar=False) @ w)) if forecast else np.nan
         if estimator is not None:
             keep = W.std(axis=0) > 0
             prev = weights[-1][keep] if weights else None
+            S = estimator(W[:, keep])
             w = np.zeros(N)
-            w[keep] = gmv_weights(estimator(W[:, keep]), long_only=long_only, w0=prev)
+            w[keep] = gmv_weights(S, long_only=long_only, w0=prev)
+            pred = float(np.sqrt(w[keep] @ S @ w[keep]))
         weights.append(w)
         dates.append(X.index[start])
-        out.append(pd.Series(R[start:start + step] @ w, index=X.index[start:start + step]))
-    return pd.concat(out), pd.DataFrame(weights, index=pd.Index(dates, name="rebalance"), columns=X.columns)
+        days = X.index[start:start + step]
+        out.append(pd.Series(R[start:start + step] @ w, index=days))
+        predicted.append(pd.Series(pred, index=days))
+    result = (pd.concat(out), pd.DataFrame(weights, index=pd.Index(dates, name="rebalance"), columns=X.columns))
+    return (*result, pd.concat(predicted)) if forecast else result
+
+
+def forecast_accuracy(returns: pd.Series, predicted: pd.Series) -> dict:
+    """How well the predicted volatility matched the realised one, out of sample.
+
+    bias_statistic is the standard deviation of returns divided by their predicted volatility: 1 for unbiased
+    forecasts, above 1 when risk was underestimated (Barra's bias test). predicted_vol is the annualised
+    root-mean-square of the daily forecasts, comparable with the realised annual volatility.
+    """
+    z = returns / predicted
+    return {"predicted_vol": float(np.sqrt((predicted ** 2).mean() * C.TRADING_DAYS)),
+            "bias_statistic": float(z.std(ddof=1))}
 
 
 def summarize(returns: pd.Series, weights: pd.DataFrame) -> dict:

@@ -69,16 +69,18 @@ def main():
     roll_short = RL.rolling_pca(X_long, bench_long, window=126, step=21)
     roll_all = RL.rolling_pca_all_stocks(p.returns, window=252, step=21)
     yearly = roll["pc1_share"].groupby(roll.index.year).mean()
+    _, corr_lo, corr_hi = RL.block_bootstrap_corr(roll["pc1_share"], roll["benchmark_vol"], block=12)
 
     # ------------------------------------------------------------------ out-of-sample minimum-variance test
     gmv_rows, oos = [], {}
     for window, constraints in ((252, (False, True)), (126, (False,))):
         for long_only in constraints:
             for name, est in {**PF.ESTIMATORS, "Equal weight": None}.items():
-                ret, w = PF.backtest(X_long, est, window=window, step=21, long_only=long_only)
+                ret, w, pred = PF.backtest(X_long, est, window=window, step=21, long_only=long_only, forecast=True)
                 oos[(window, long_only, name)] = ret
+                fc = PF.forecast_accuracy(ret, pred)
                 gmv_rows.append({"window_days": window, "weights": "long-only" if long_only else "unconstrained",
-                                 "method": name, **PF.summarize(ret, w)})
+                                 "method": name, **PF.summarize(ret, w), **fc})
     gmv = pd.DataFrame(gmv_rows)
     diff_rows = []
     for window in (252, 126):
@@ -146,6 +148,7 @@ def main():
             "pc1_share_window_to_end_2022": [str(roll.loc["2022", "pc1_share"].index[-1].date()), r(roll.loc["2022", "pc1_share"].iloc[-1])],
             "pc1_share_yearly_mean": {int(k): r(v) for k, v in yearly.items()},
             "corr_pc1_share_with_hsi_vol": r(roll["pc1_share"].corr(roll["benchmark_vol"])),
+            "corr_pc1_share_with_hsi_vol_95ci_block_bootstrap": [r(corr_lo), r(corr_hi)],
             "eigenvalues_above_bound_counts": {int(k): int(v) for k, v in roll["eigenvalues_above_noise_bound"].value_counts().sort_index().items()},
             "noise_bound_252d": r(roll["noise_bound"].iloc[0]),
             "six_month_windows": {"windows": int(len(roll_short)),
@@ -166,6 +169,11 @@ def main():
             "vol_minus_sample_with_95ci": {f"{w}d": {m: dv(w, m) for m in list(PF.ESTIMATORS)[1:] + ["Equal weight"]}
                                            for w in (252, 126)},
             "tracker_fund_vol_same_days": r(tracker_vol),
+            "risk_forecast": {f"{w}d_{wt}": {m: {"predicted_vol": g(w, wt, m, "predicted_vol"),
+                                                 "realised_vol": g(w, wt, m, "annual_vol"),
+                                                 "bias_statistic": g(w, wt, m, "bias_statistic")}
+                                             for m in list(PF.ESTIMATORS) + ["Equal weight"]}
+                              for w, wt in ((252, "unconstrained"), (252, "long-only"), (126, "unconstrained"))},
         },
     }
 

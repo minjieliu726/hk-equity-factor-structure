@@ -174,6 +174,10 @@
       "2025": 0.4246
     },
     "corr_pc1_share_with_hsi_vol": 0.6235,
+    "corr_pc1_share_with_hsi_vol_95ci_block_bootstrap": [
+      0.2767,
+      0.8711
+    ],
     "eigenvalues_above_bound_counts": {
       "1": 2,
       "2": 23,
@@ -331,6 +335,119 @@
         ]
       }
     },
-    "tracker_fund_vol_same_days": 0.222
+    "tracker_fund_vol_same_days": 0.222,
+    "risk_forecast": {
+      "252d_unconstrained": {
+        "Sample covariance": {
+          "predicted_vol": 0.082,
+          "realised_vol": 0.1283,
+          "bias_statistic": 1.6432
+        },
+        "PCA, 1 factor": {
+          "predicted_vol": 0.0704,
+          "realised_vol": 0.138,
+          "bias_statistic": 2.0882
+        },
+        "PCA, 3 factors": {
+          "predicted_vol": 0.0833,
+          "realised_vol": 0.127,
+          "bias_statistic": 1.5896
+        },
+        "PCA, 5 factors": {
+          "predicted_vol": 0.0834,
+          "realised_vol": 0.125,
+          "bias_statistic": 1.5612
+        },
+        "PCA, factors above noise bound": {
+          "predicted_vol": 0.083,
+          "realised_vol": 0.1271,
+          "bias_statistic": 1.5958
+        },
+        "Ledoit-Wolf shrinkage": {
+          "predicted_vol": 0.0917,
+          "realised_vol": 0.1215,
+          "bias_statistic": 1.4023
+        },
+        "Equal weight": {
+          "predicted_vol": 0.205,
+          "realised_vol": 0.2061,
+          "bias_statistic": 1.0712
+        }
+      },
+      "252d_long-only": {
+        "Sample covariance": {
+          "predicted_vol": 0.1139,
+          "realised_vol": 0.133,
+          "bias_statistic": 1.3009
+        },
+        "PCA, 1 factor": {
+          "predicted_vol": 0.1045,
+          "realised_vol": 0.1343,
+          "bias_statistic": 1.4388
+        },
+        "PCA, 3 factors": {
+          "predicted_vol": 0.1137,
+          "realised_vol": 0.1342,
+          "bias_statistic": 1.3142
+        },
+        "PCA, 5 factors": {
+          "predicted_vol": 0.1141,
+          "realised_vol": 0.1345,
+          "bias_statistic": 1.306
+        },
+        "PCA, factors above noise bound": {
+          "predicted_vol": 0.1134,
+          "realised_vol": 0.1348,
+          "bias_statistic": 1.3219
+        },
+        "Ledoit-Wolf shrinkage": {
+          "predicted_vol": 0.1159,
+          "realised_vol": 0.1305,
+          "bias_statistic": 1.2413
+        },
+        "Equal weight": {
+          "predicted_vol": 0.205,
+          "realised_vol": 0.2061,
+          "bias_statistic": 1.0712
+        }
+      },
+      "126d_unconstrained": {
+        "Sample covariance": {
+          "predicted_vol": 0.062,
+          "realised_vol": 0.1477,
+          "bias_statistic": 2.4324
+        },
+        "PCA, 1 factor": {
+          "predicted_vol": 0.065,
+          "realised_vol": 0.1351,
+          "bias_statistic": 2.1463
+        },
+        "PCA, 3 factors": {
+          "predicted_vol": 0.0734,
+          "realised_vol": 0.1239,
+          "bias_statistic": 1.7205
+        },
+        "PCA, 5 factors": {
+          "predicted_vol": 0.0729,
+          "realised_vol": 0.1228,
+          "bias_statistic": 1.7259
+        },
+        "PCA, factors above noise bound": {
+          "predicted_vol": 0.0725,
+          "realised_vol": 0.1262,
+          "bias_statistic": 1.7735
+        },
+        "Ledoit-Wolf shrinkage": {
+          "predicted_vol": 0.0824,
+          "realised_vol": 0.124,
+          "bias_statistic": 1.5531
+        },
+        "Equal weight": {
+          "predicted_vol": 0.2042,
+          "realised_vol": 0.2029,
+          "bias_statistic": 1.0775
+        }
+      }
+    }
   }
 }

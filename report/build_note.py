@@ -73,6 +73,12 @@ class Results:
     def vol(self, window: int, method: str, weights: str = "unconstrained") -> float:
         return float(self.row(window, weights, method).annual_vol)
 
+    def bias(self, window: int, method: str) -> float:
+        return float(self.row(window, "unconstrained", method).bias_statistic)
+
+    def forecast(self, window: int, method: str) -> float:
+        return float(self.row(window, "unconstrained", method).predicted_vol)
+
     def diff(self, window: int, method: str) -> pd.Series:
         d = self.dif
         return d[(d.window_days == window) & (d.method == method)].iloc[0]
@@ -114,6 +120,20 @@ def claims(R: Results) -> dict:
         "overall low in January 2018": tv["pc1_share_min"][0].startswith("2018-01"),
         "equal weight and Tracker Fund riskier than every estimator":
             min(R.vol(252, "Equal weight"), oo["tracker_fund_vol_same_days"]) > max(R.vol(252, m) for m in ESTIMATORS[:-1]),
+        "correlation interval excludes zero": tv["corr_pc1_share_with_hsi_vol_95ci_block_bootstrap"][0] > 0,
+        "every estimator understates its own portfolio's risk":
+            all(R.bias(w, m) > 1 for w in (252, 126) for m in ESTIMATORS[:-1]),
+        "the equal-weight forecast is close to unbiased": all(R.bias(w, "Equal weight") < 1.1 for w in (252, 126)),
+        "shrinkage is least biased in both windows":
+            all(R.bias(w, "Ledoit-Wolf shrinkage") == min(R.bias(w, m) for m in ESTIMATORS[:-1]) for w in (252, 126)),
+        "with six months the sample covariance is the most biased":
+            R.bias(126, "Sample covariance") == max(R.bias(126, m) for m in ESTIMATORS[:-1]),
+        "with a year the one-factor model is more biased than the sample covariance":
+            R.bias(252, "PCA, 1 factor") > R.bias(252, "Sample covariance"),
+        "factor models (3+) less biased than the sample covariance in both windows":
+            all(R.bias(w, m) < R.bias(w, "Sample covariance") for w in (252, 126) for m in FACTOR_MODELS),
+        "least biased estimator: realised about 1.4 times the forecast":
+            1.35 <= min(R.bias(w, "Ledoit-Wolf shrinkage") for w in (252, 126)) < 1.45,
     }
     failed = [k for k, ok in checks.items() if not ok]
     if failed:
@@ -194,6 +214,7 @@ tr.new td {{ background: #eef3f9; }}
 td .ci {{ color: #8a8983; font-size: 6.9pt; }}
 .tnote {{ font-size: 6.9pt; line-height: 1.5; color: #8a8983; margin: 5pt 0 10pt 0; }}
 .eq {{ position: relative; margin: 8pt 0 9pt 0; break-inside: avoid; }}
+.keep {{ break-inside: avoid; }}  /* an equation stays on the page of the sentence that introduces it */
 .eq math {{ font-size: 10.6pt; }}  /* display stays 'block math': a plain 'block' breaks MathML layout */
 .eq .n {{ position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 8pt; color: #8a8983; }}
 ul.dl {{ list-style: none; margin: 0 0 6pt 0; padding-left: 13pt; }}
@@ -261,6 +282,7 @@ def note_html(R: Results, c: dict, fonts: Path | None) -> str:
     gain6 = span(-max(c["d6"]), -min(c["d6"]), fmt=lambda x: f"{100 * x:.1f}", sep="–")
     p5_6 = R.vol(126, "PCA, 5 factors")
     six = tv["six_month_windows"]
+    ci_lo, ci_hi = tv["corr_pc1_share_with_hsi_vol_95ci_block_bootstrap"]
     alls = tv["all_stocks_windows"]
 
     # Table 5
@@ -283,6 +305,15 @@ def note_html(R: Results, c: dict, fonts: Path | None) -> str:
                right=(1, 2, 3, 4, 5, 6),
                group=[("", 1), ("One-year estimation window", 4), ("Six-month estimation window", 2)])
 
+    rows6 = []
+    for m in ESTIMATORS:
+        label = {"Ledoit-Wolf shrinkage": "Ledoit–Wolf shrinkage (constant correlation)",
+                 "Equal weight": "Equal weight (sample-covariance forecast)"}.get(m, m)
+        rows6.append([label] + [x for w in (252, 126) for x in (pct(R.forecast(w, m)), pct(R.vol(w, m)), f"{R.bias(w, m):.2f}")])
+    t6 = table(["Estimator", "Forecast", "Realised", "Bias statistic", "Forecast", "Realised", "Bias statistic"], rows6,
+               widths=[31, 11.5, 11.5, 11.5, 11.5, 11.5, 11], right=(1, 2, 3, 4, 5, 6),
+               group=[("", 1), ("One-year estimation window", 3), ("Six-month estimation window", 3)])
+    prange_x = lambda lo, hi: f"{lo:.2f}–{hi:.2f}"  # noqa: E731
     f = {n: V1_FIGS / f"{n}.svg" for n in ("fig1_correlation_heatmap", "fig2_eigenvalues", "fig3_pc1_vs_hsi",
                                            "fig4_sector_loadings")}
     f.update({n: NOTE_FIGS / f"{n}.svg" for n in ("fig5_rolling_pca", "fig6_min_variance")})
@@ -310,7 +341,8 @@ remaining risk is firm-specific. Two extensions follow the 63 constituents with 
 rolling one-year windows the market factor's share of variance ranges from {pct(roll_lo)} to {pct(roll_hi)} and rises
 with index volatility. In minimum-variance portfolios re-estimated every month, covariance matrices from factor models
 with three or more factors match the out-of-sample risk of the sample covariance matrix at about half the turnover
-when a year of data is available, and cut volatility from {pct(c['s6'])} to {fm6} when only six months are. The
+when a year of data is available, and cut volatility from {pct(c['s6'])} to {fm6} when only six months are. All of
+them understate the risk of the portfolios they optimise, most of all the sample covariance on six months of data. The
 results bear on diversification, index hedging and the estimation of covariance matrices for mean–variance
 optimisation.
 </div>
@@ -339,7 +371,7 @@ covariance estimates out of sample (section 7). Table 1 maps each result to the 
     ["Mean-variance optimisation", "How should the covariance matrix be estimated?", "A sample covariance matrix for 84 stocks has 3,570 parameters; a five-factor model needs 509"],
     ["Hedging", "Does an index hedge neutralise a long portfolio?", "It removes most of PC1, but sector and style exposures on PC2 to PC4 remain"],
     ["Time variation", "Is the weight of the market factor stable?", f"No: on rolling one-year windows its share ranges from {pct(roll_lo)} to {pct(roll_hi)} and moves with index volatility (correlation {tv['corr_pc1_share_with_hsi_vol']:.2f})"],
-    ["Covariance estimation out of sample", "Do factor models give lower-risk portfolios?", f"With three or more factors: the same risk as the sample covariance at about half the turnover on a year of data; {gain6} points less volatility on six months"],
+    ["Covariance estimation out of sample", "Do factor models give lower-risk portfolios?", f"With three or more factors: the same risk as the sample covariance at about half the turnover on a year of data; {gain6} points less volatility on six months. Every estimator understates its own portfolio's risk"],
 ], widths=[21, 30, 49], new_rows=(5, 6))}
 <div class="tnote">Shaded rows: added in this edition.</div>
 
@@ -365,24 +397,24 @@ prices or state ownership, and lowest within utilities (0.35), which mix Hong Ko
 power and gas companies.</p>
 
 <h2><span class="no">3</span>Methodology</h2>
-<p>Each return series is standardised, so the analysis decomposes the correlation matrix rather than the covariance
+<div class="keep"><p>Each return series is standardised, so the analysis decomposes the correlation matrix rather than the covariance
 matrix and high-volatility stocks do not dominate the factors. With <i class="v">T</i> daily observations of
 <i class="v">N</i> stocks:</p>
-{EQ1}
-<p>The eigen-decomposition of <i class="v">R</i> gives the loadings (the columns of <i class="v">V</i>) and the share of
+{EQ1}</div>
+<div class="keep"><p>The eigen-decomposition of <i class="v">R</i> gives the loadings (the columns of <i class="v">V</i>) and the share of
 total variance each component explains:</p>
-{EQ2}
-<p>Not every eigenvalue reflects a genuine factor: correlation matrices estimated from pure noise also have eigenvalues
+{EQ2}</div>
+<div class="keep"><p>Not every eigenvalue reflects a genuine factor: correlation matrices estimated from pure noise also have eigenvalues
 above one. Random matrix theory gives the largest eigenvalue expected from noise for <i class="v">N</i> series and
 <i class="v">T</i> observations (Marchenko and Pastur, 1967; Laloux et al., 1999; Plerou et al., 2002):</p>
-{EQ3}
-<p>The first component is mapped back to a tradable, fully invested portfolio by scaling each loading by the stock's
+{EQ3}</div>
+<div class="keep"><p>The first component is mapped back to a tradable, fully invested portfolio by scaling each loading by the stock's
 volatility:</p>
-{EQ4}
-<p>Components are interpreted through sector-average loadings and the stocks with the most extreme loadings. Their
+{EQ4}</div>
+<div class="keep"><p>Components are interpreted through sector-average loadings and the stocks with the most extreme loadings. Their
 stability is measured by Tucker's congruence coefficient between loading vectors estimated on the two halves of the
 sample; values of 0.95 or more indicate the same factor (Lorenzo-Seva and ten Berge, 2006):</p>
-{EQ5}
+{EQ5}</div>
 <p>Robustness checks repeat the analysis with the covariance matrix, with weekly returns and over a longer 2016–2025
 window. Sections 6 and 7 describe the methods of the two extensions.</p>
 
@@ -449,7 +481,8 @@ sector-specific shocks, from regulatory tightening on China internet platforms t
 developers, rather than market-wide ones. Through the 2022 sell-off it rose again, to
 {pct(tv['pc1_share_window_to_end_2022'][1])} for the window covering that year: well above the 2021 low, but below the
 2020 peak. Across windows the share moves with the index's volatility (correlation
-{tv['corr_pc1_share_with_hsi_vol']:.2f}): stocks move together most when markets are turbulent, which is when
+{tv['corr_pc1_share_with_hsi_vol']:.2f}; 95% interval {ci_lo:.2f} to {ci_hi:.2f} from a bootstrap that resamples one-year blocks of
+windows, since overlapping windows are far from independent): stocks move together most when markets are turbulent, which is when
 diversification across them is worth least. The number of common factors is steadier than their weight: two to four
 eigenvalues exceed the noise bound in {c['two_to_four']} of the {tv['windows']} windows. The pattern holds with
 six-month windows (peak {pct(six['pc1_share_max'][1])}, correlation with volatility
@@ -458,15 +491,15 @@ six-month windows (peak {pct(six['pc1_share_max'][1])}, correlation with volatil
 {alls['corr_with_fixed_universe']:.2f}).</p>
 
 <h2><span class="no">7</span>Does the factor structure help out of sample?</h2>
-<p>A factor model replaces the <i class="v">N</i>(<i class="v">N</i>&#8202;+&#8202;1)/2 free parameters of a sample
+<div class="keep"><p>A factor model replaces the <i class="v">N</i>(<i class="v">N</i>&#8202;+&#8202;1)/2 free parameters of a sample
 covariance matrix with {k} factors and <i class="v">N</i> specific variances. Built from the principal components of the
 correlation matrix, with {D} the diagonal matrix of volatilities and {Vk}, {Lamk} the first {k} eigenvectors and
 eigenvalues:</p>
-{EQ6}
-<p>The specific variances in {Psi} keep each stock's variance exact, so only the covariances are restricted. Whether the
+{EQ6}</div>
+<div class="keep"><p>The specific variances in {Psi} keep each stock's variance exact, so only the covariances are restricted. Whether the
 restriction pays off is an empirical question. It is tested on the global minimum-variance portfolio, whose weights
 depend only on the covariance matrix, so differences in realised risk measure the quality of the estimate:</p>
-{EQ7}
+{EQ7}</div>
 <p>Every 21 trading days from {first.day} {first:%B %Y}, six estimators are fitted to the past year (252 trading days)
 of returns of the 63 stocks: the sample covariance; factor models with one, three or five factors, or with as many
 factors as eigenvalues above the noise bound in that window; and shrinkage toward a constant-correlation matrix (Ledoit
@@ -498,6 +531,28 @@ and shrinkage stay at {fm6_lw}, {gain6} points lower. Long-only weights already 
 estimators then differ little ({span(min(c['longs']), max(c['longs']))}), as Jagannathan and Ma (2003) found. The
 dimension reduction of section 4 therefore pays off in portfolio construction mainly when data are short relative to the
 number of stocks; with a full year of daily data its benefit shows in stability rather than in lower risk.</p>
+<p>A covariance estimate is also a risk forecast: {mi("<msqrt><msup><mi>𝐰</mi><mo>⊤</mo></msup><mover><mi mathvariant='normal'>Σ</mi><mo>^</mo></mover><mi>𝐰</mi></msqrt>")}
+predicts the volatility of the portfolio built from it, and risk budgets rest on that number. Table 6 compares the
+forecast with the realised volatility and reports the bias statistic, the standard deviation of daily returns divided
+by their predicted volatility, which is 1 when forecasts are unbiased and above 1 when risk was underestimated. Every
+estimator understates the risk of its own minimum-variance portfolio. With a one-year window the sample covariance
+forecasts {pct(R.forecast(252, 'Sample covariance'))} and delivers {pct(c['s1'])} (bias statistic
+{R.bias(252, 'Sample covariance'):.2f}); with six months it forecasts {pct(R.forecast(126, 'Sample covariance'))} against
+{pct(c['s6'])} ({R.bias(126, 'Sample covariance'):.2f}). The same sample covariance forecasts the equally weighted
+portfolio, which is not optimised, almost without bias ({R.bias(252, 'Equal weight'):.2f} and
+{R.bias(126, 'Equal weight'):.2f}), so most of the error comes from the optimiser loading on directions in which the
+estimate understates risk (Michaud, 1989). Factor models with three or more factors reduce the bias mainly on short
+windows ({prange_x(min(R.bias(126, m) for m in FACTOR_MODELS), max(R.bias(126, m) for m in FACTOR_MODELS))} against
+{R.bias(126, 'Sample covariance'):.2f}), the one-factor model increases it with a year of data, and shrinkage reduces it
+most ({R.bias(252, 'Ledoit-Wolf shrinkage'):.2f} and {R.bias(126, 'Ledoit-Wolf shrinkage'):.2f}). Even then realised
+volatility is about {R.bias(252, 'Ledoit-Wolf shrinkage'):.1f} times the forecast, so a forecast from any of these
+estimators needs a correction before it sets a risk limit.</p>
+<div class="tcap"><b>Table 6</b> Forecast and realised risk of minimum-variance portfolios</div>
+{t6}
+<div class="tnote">Unconstrained weights. Forecast: annualised root mean square of the daily volatility predicted at each
+rebalance; realised: annualised volatility of the daily out-of-sample returns; bias statistic: standard deviation of daily
+returns divided by their predicted volatility. The equally weighted portfolio uses no estimator; its forecast comes from
+the sample covariance.</div>
 
 <h2><span class="no">8</span>Implications for portfolio management</h2>
 <ul class="dl">
@@ -515,7 +570,8 @@ bet can sit inside a sector-neutral portfolio. Factor exposures should be measur
 estimation error that makes unconstrained mean–variance weights unstable (Markowitz, 1952; Michaud, 1989). Shrinkage
 estimators address the same problem (Ledoit and Wolf, 2004). Section 7 tests both out of sample: with a year of data
 they match the sample covariance's risk at about half the turnover; with six months they cut volatility by {gain6}
-points.</li>
+points. Neither makes the optimiser's own risk forecast reliable: realised volatility exceeded it by
+{100 * (min(R.bias(w, m) for w in (252, 126) for m in ESTIMATORS[:-1]) - 1):.0f}% or more for every estimator.</li>
 </ul>
 
 <h2><span class="no">9</span>Limitations</h2>
@@ -537,7 +593,8 @@ monthly rebalances; it compares covariance estimators, not tradable strategies.<
 <p class="avail">Daily prices from Yahoo Finance and Eastmoney; constituent list from the 30 June 2025 holdings of an HSI
 tracking fund (<a href="{FUND_REPORT}">semi-annual report</a>). The code (Python: pandas, NumPy, SciPy) that cleans the
 data and produces every number and table in this note, with tests that check them, is at
-<a href="https://{REPO}">{REPO}</a>; the raw vendor files are not redistributed, and their checksums are listed there.
+<a href="https://{REPO}">{REPO}</a>; the raw vendor files are not redistributed, but <span class="mono">scripts/fetch_raw_data.py</span>
+downloads them again from the same sources, and their checksums are listed there.
 The first edition of this note is kept on the repository's <span class="mono">v1.0-original</span> branch.</p>
 
 <h2 class="back">References</h2>

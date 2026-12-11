@@ -47,3 +47,23 @@ def rolling_pca_all_stocks(returns: pd.DataFrame, window: int = C.TRADING_DAYS, 
         row["end"] = R.index[e - 1]
         rows.append(row)
     return pd.DataFrame(rows).set_index("end")
+
+
+def block_bootstrap_corr(x: pd.Series, y: pd.Series, block: int = 12, reps: int = 2000,
+                         seed: int = 11) -> tuple[float, float, float]:
+    """Pearson correlation of two window series with a circular moving-block bootstrap 95% interval.
+
+    Consecutive windows overlap (a one-year window moved by 21 days shares 11/12 of its days with the next), so
+    the points are far from independent; blocks of `block` windows (12 = one year) keep that dependence.
+    """
+    a, b = np.asarray(x, float), np.asarray(y, float)
+    n = len(a)
+    rng = np.random.default_rng(seed)
+    starts = rng.integers(0, n, size=(reps, int(np.ceil(n / block))))
+    idx = ((starts[:, :, None] + np.arange(block)).reshape(reps, -1)[:, :n]) % n
+    A, B = a[idx], b[idx]
+    A = A - A.mean(axis=1, keepdims=True)
+    B = B - B.mean(axis=1, keepdims=True)
+    r = (A * B).sum(axis=1) / np.sqrt((A ** 2).sum(axis=1) * (B ** 2).sum(axis=1))
+    lo, hi = np.percentile(r, [2.5, 97.5])
+    return float(np.corrcoef(a, b)[0, 1]), float(lo), float(hi)

@@ -99,3 +99,33 @@ def test_bootstrap_difference_of_a_series_with_itself_is_zero():
     s = factor_returns().iloc[:, 0]
     d, lo, hi = PF.block_bootstrap_vol_difference(s, s, reps=200)
     assert d == lo == hi == 0.0
+
+
+def iid_returns(n_stocks, n_days, seed):
+    rng = np.random.default_rng(seed)
+    vols = rng.uniform(0.01, 0.03, n_stocks)
+    X = rng.normal(0, 1, (n_days, n_stocks)) * vols
+    return pd.DataFrame(X, index=pd.bdate_range("2000-01-03", periods=n_days),
+                        columns=[f"S{i:02d}" for i in range(n_stocks)])
+
+
+def test_risk_forecasts_are_unbiased_when_estimation_error_is_small():
+    X = iid_returns(n_stocks=5, n_days=6000, seed=21)
+    ret, _, pred = PF.backtest(X, PF.ESTIMATORS["Sample covariance"], window=1000, step=50, forecast=True)
+    assert pred.index.equals(ret.index) and not pred.isna().any()
+    assert 0.95 < PF.forecast_accuracy(ret, pred)["bias_statistic"] < 1.06
+
+
+def test_optimised_portfolios_underestimate_their_own_risk_with_short_windows():
+    # many stocks and few days: the optimiser exploits estimation error, so realised risk exceeds the forecast
+    X = iid_returns(n_stocks=40, n_days=3000, seed=22)
+    ret, _, pred = PF.backtest(X, PF.ESTIMATORS["Sample covariance"], window=60, step=20, forecast=True)
+    assert PF.forecast_accuracy(ret, pred)["bias_statistic"] > 1.5
+    # an equally weighted portfolio involves no optimisation: its sample-covariance forecast stays close to unbiased
+    ew, _, pred_ew = PF.backtest(X, None, window=60, step=20, forecast=True)
+    assert 0.93 < PF.forecast_accuracy(ew, pred_ew)["bias_statistic"] < 1.08
+
+
+def test_backtest_without_forecast_keeps_its_two_outputs():
+    X = factor_returns(n_days=200)
+    assert len(PF.backtest(X, PF.ESTIMATORS["Sample covariance"], window=60, step=20)) == 2

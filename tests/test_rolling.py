@@ -51,3 +51,15 @@ def test_stock_without_price_change_is_left_out_of_its_window():
     roll = RL.rolling_pca(X, m)
     assert roll["stocks"].iloc[0] == X.shape[1] - 1
     assert roll["stocks"].iloc[-1] == X.shape[1]
+
+
+def test_block_bootstrap_correlation_interval():
+    rng = np.random.default_rng(8)
+    x = pd.Series(np.cumsum(rng.normal(size=120)))
+    r, lo, hi = RL.block_bootstrap_corr(x, 2 * x + 1)
+    assert r == pytest.approx(1.0) and lo == pytest.approx(1.0) and hi == pytest.approx(1.0)
+    # unrelated series: the 95% interval should cover zero in most samples. With only ten blocks of 12 the
+    # percentile interval runs a little narrow (about 90% coverage in simulation), so the bound is loose.
+    cover = [lo < 0 < hi for i in range(300)
+             for _, lo, hi in [RL.block_bootstrap_corr(rng.normal(size=120), rng.normal(size=120), reps=500, seed=i)]]
+    assert 0.83 < np.mean(cover) < 0.99
