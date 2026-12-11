@@ -685,6 +685,8 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--fonts", type=Path, default=None)
     args = ap.parse_args()
+    args.out = args.out.resolve()  # relative paths work too (the browser needs absolute file URIs)
+    args.fonts = args.fonts.resolve() if args.fonts else None
     R = Results()
     c = claims(R)
     note_pdf, overview_pdf = args.out.with_name("_note.pdf"), args.out.with_name("_overview.pdf")
